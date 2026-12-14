@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "de-DE"
+    ],
+    "appstore": [
+      "de-DE"
+    ]
+  },
+  "play": {
+    "title": "Gate Glide: Farbblock-Rätsel",
+    "shortDescription": "Schieb jeden Block durch das Tor in seiner Farbe – 500 Level voller Aha-Momente!",
+    "fullDescription": "Auf dem Spielfeld liegen bunte Blöcke, am Rand warten Tore in denselben Farben. Zieh jeden Block mit dem Finger zu seinem Tor – er gleitet hinaus, sobald der Weg frei ist. Klingt leicht? Die Blöcke versperren sich gegenseitig, und nur die richtige Reihenfolge räumt das Feld.\n\nTORE MIT ENERGIE-STRAHL\nJedes Tor besteht aus zwei Pfosten mit einem leuchtenden Strahl dazwischen. Greifst du einen Block, leuchten die Tore seiner Farbe auf. Ein kurzer Schwung Richtung Tor genügt, und der Block gleitet von selbst hinaus.\n\nEIS, SCHLÜSSEL UND SCHLOSS\n• Eisblöcke sind festgefroren: Die Zahl sagt, wie viele andere Blöcke erst hinaus müssen.\n• Ein Block mit Schloss bewegt sich erst, wenn der Block mit dem Schlüssel draußen ist.\n• Blöcke mit Pfeil fahren nur waagrecht oder nur senkrecht.\n\n500 LEVEL IN 10 KAPITELN\nVon der ruhigen Lagune bis in den Abgrund: Jedes Kapitel wird ein Stück kniffliger, zwischendurch gibt es Atempausen. Alle 500 Level sind geprüft lösbar. Danach geht es endlos weiter.\n\nAUSSERDEM\n• Bis zu drei Sterne je Level, Level-Karte mit deinem Fortschritt\n• Hilfen: Zurück, Hammer und Tipp\n• Vier Looks (Ozean, Nacht, Bonbon, Metall) und vier Block-Stile\n• Zeitlimit zum Zuschalten\n• 13 Sprachen\n• Spielt offline, kein Konto nötig\n• Werbung lässt sich mit einem einmaligen Kauf entfernen"
+  },
+  "appstore": {
+    "name": "Gate Glide: Farbblock-Rätsel",
+    "subtitle": "Schieben, knobeln, gleiten",
+    "keywords": "puzzle,rätsel,blöcke,schiebepuzzle,farben,logik,denkspiel,knobeln,level,offline,gehirn,entspannen",
+    "promotionalText": "Bunte Blöcke, leuchtende Tore, 500 Level: Finde die richtige Reihenfolge und lass jeden Block durch das Tor seiner Farbe gleiten.",
+    "description": "Auf dem Spielfeld liegen bunte Blöcke, am Rand warten Tore in denselben Farben. Zieh jeden Block mit dem Finger zu seinem Tor – er gleitet hinaus, sobald der Weg frei ist. Klingt leicht? Die Blöcke versperren sich gegenseitig, und nur die richtige Reihenfolge räumt das Feld.\n\nTORE MIT ENERGIE-STRAHL\nJedes Tor besteht aus zwei Pfosten mit einem leuchtenden Strahl dazwischen. Greifst du einen Block, leuchten die Tore seiner Farbe auf. Ein kurzer Schwung Richtung Tor genügt, und der Block gleitet von selbst hinaus.\n\nEIS, SCHLÜSSEL UND SCHLOSS\n• Eisblöcke sind festgefroren: Die Zahl sagt, wie viele andere Blöcke erst hinaus müssen.\n• Ein Block mit Schloss bewegt sich erst, wenn der Block mit dem Schlüssel draußen ist.\n• Blöcke mit Pfeil fahren nur waagrecht oder nur senkrecht.\n\n500 LEVEL IN 10 KAPITELN\nVon der ruhigen Lagune bis in den Abgrund: Jedes Kapitel wird ein Stück kniffliger, zwischendurch gibt es Atempausen. Alle 500 Level sind geprüft lösbar. Danach geht es endlos weiter.\n\nAUSSERDEM\n• Bis zu drei Sterne je Level, Level-Karte mit deinem Fortschritt\n• Hilfen: Zurück, Hammer und Tipp\n• Vier Looks (Ozean, Nacht, Bonbon, Metall) und vier Block-Stile\n• Zeitlimit zum Zuschalten\n• 13 Sprachen\n• Spielt offline, kein Konto nötig\n• Werbung lässt sich mit einem einmaligen Kauf entfernen"
+  }
+}

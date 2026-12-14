@@ -1,0 +1,17 @@
+{
+  "name": "Gate Glide",
+  "short_name": "Gate Glide",
+  "description": "Schieb jeden Block durch das Tor in seiner Farbe. 500 Level mit Eisblöcken, Schlüsseln und Schlössern.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05202f",
+  "theme_color": "#0b3f55",
+  "lang": "de",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

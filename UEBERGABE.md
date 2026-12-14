@@ -1,0 +1,29 @@
+# Übergabe – Stand 14.12.2026
+
+## Fertig (Projekt `almaz6380/gate-glide`, Branch `claude/app`, noch NICHT in `main`)
+- App-Gerüst nach Planeten-Fusion: Vite + TypeScript + Capacitor 8, Projekte für iPhone und Android
+  (`at.gallab.gateglide`, Version 1.0.0, Build 1).
+- Spiel aus der Web-Fassung übernommen: 500 feste Level, Level-Karte, Endlos ab 501, Eis, Schloss, Looks, Stile,
+  Zeitlimit, Hammer, Tipp.
+- 13 Sprachen (Arabisch von rechts nach links), Store-Texte in 13 Sprachen, Store-Bilder für beide Stores,
+  Vorstellungsgrafik, Prüfungsbild für den Kauf, App-Symbol und Startbilder.
+- Werbung, Kauf und Bewertungsbitte aus Planeten; noch mit **Googles Testanzeigen** und ohne RevenueCat-Schlüssel
+  (dann fehlt der Knopf „Werbefrei“).
+- Impressum und Datenschutz angepasst. Workflows für Webseite, Android, iOS, App Store Connect, Play-Eintrag.
+
+## Geprüft
+- `npm test`, `npm run build`, `npm run ui` (simuliertes iPhone 13 in Chromium): alle grün.
+- ⚠ **Auf einem echten Handy lief die App noch nie**, und die nativen Builds (Android, iOS) liefen noch nie, weil
+  hier kein Android- und kein Apple-Werkzeug installiert ist. Das zeigt erst der erste Lauf der Workflows.
+
+## Offen (braucht den User, Details in `docs/store.md`)
+0. ~~GitHub-Projekt anlegen~~ erledigt: `almaz6380/gate-glide`.
+1. Apple: App ID `at.gallab.gateglide`, App in App Store Connect anlegen (Name frei?).
+2. Google Play: App anlegen, Dienstkonto freischalten, Übersetzungen anlegen.
+3. AdMob: zwei Apps mit je drei Anzeigenblöcken → IDs an Claude; DSGVO-Nachricht veröffentlichen.
+4. RevenueCat: Projekt, Produkt `gateglide_no_ads`, Entitlement `no_ads` → zwei Schlüssel.
+5. Schlüssel ins Repo (Workflow in anigosha braucht einen neuen Eintrag, nur mit „ja“).
+6. GitHub Pages auf „GitHub Actions“ umstellen, dann Merge nach `main` (nur mit „ja“).
+
+## Ideen für später
+Tagesrätsel, Bestenliste, iPad.

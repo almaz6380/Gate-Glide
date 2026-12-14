@@ -1,0 +1,24 @@
+{
+  "storeCodes": {
+    "play": [
+      "pt-BR",
+      "pt-PT"
+    ],
+    "appstore": [
+      "pt-BR",
+      "pt-PT"
+    ]
+  },
+  "play": {
+    "title": "Gate Glide: quebra-cabeça",
+    "shortDescription": "Deslize cada bloco pelo portão da sua cor – 500 níveis cheios de desafios!",
+    "fullDescription": "No tabuleiro há blocos coloridos e, na borda, portões das mesmas cores. Arraste cada bloco com o dedo até o seu portão: ele desliza para fora assim que o caminho estiver livre. Parece fácil? Os blocos atrapalham uns aos outros, e só a ordem certa limpa o tabuleiro.\n\nPORTÕES COM RAIO DE ENERGIA\nCada portão tem dois postes com um raio brilhante entre eles. Ao pegar um bloco, os portões da sua cor se acendem. Um pequeno impulso em direção ao portão basta, e o bloco sai sozinho.\n\nGELO, CHAVES E CADEADOS\n• Blocos de gelo estão congelados: o número mostra quantos outros blocos precisam sair antes.\n• Um bloco com cadeado só se move depois que o bloco com a chave sair.\n• Blocos com seta só se movem na horizontal ou só na vertical.\n\n500 NÍVEIS EM 10 CAPÍTULOS\nDa lagoa tranquila até o abismo: cada capítulo fica um pouco mais difícil, com pausas pelo caminho. Todos os 500 níveis têm solução verificada. Depois, o jogo continua sem fim.\n\nE MAIS\n• Até três estrelas por nível e um mapa com o seu progresso\n• Ajudas: desfazer, martelo e dica\n• Quatro temas (Oceano, Noite, Bala, Metal) e quatro estilos de bloco\n• Limite de tempo opcional\n• 13 idiomas\n• Funciona offline, sem conta\n• Remova os anúncios com uma compra única"
+  },
+  "appstore": {
+    "name": "Gate Glide: quebra-cabeça",
+    "subtitle": "Deslize, pense, saia",
+    "keywords": "puzzle,quebra-cabeça,blocos,deslizar,cores,lógica,mente,níveis,offline,relaxar,portões,gelo,chave",
+    "promotionalText": "Blocos coloridos, portões brilhantes, 500 níveis: encontre a ordem certa e faça cada bloco sair pelo portão da sua cor.",
+    "description": "No tabuleiro há blocos coloridos e, na borda, portões das mesmas cores. Arraste cada bloco com o dedo até o seu portão: ele desliza para fora assim que o caminho estiver livre. Parece fácil? Os blocos atrapalham uns aos outros, e só a ordem certa limpa o tabuleiro.\n\nPORTÕES COM RAIO DE ENERGIA\nCada portão tem dois postes com um raio brilhante entre eles. Ao pegar um bloco, os portões da sua cor se acendem. Um pequeno impulso em direção ao portão basta, e o bloco sai sozinho.\n\nGELO, CHAVES E CADEADOS\n• Blocos de gelo estão congelados: o número mostra quantos outros blocos precisam sair antes.\n• Um bloco com cadeado só se move depois que o bloco com a chave sair.\n• Blocos com seta só se movem na horizontal ou só na vertical.\n\n500 NÍVEIS EM 10 CAPÍTULOS\nDa lagoa tranquila até o abismo: cada capítulo fica um pouco mais difícil, com pausas pelo caminho. Todos os 500 níveis têm solução verificada. Depois, o jogo continua sem fim.\n\nE MAIS\n• Até três estrelas por nível e um mapa com o seu progresso\n• Ajudas: desfazer, martelo e dica\n• Quatro temas (Oceano, Noite, Bala, Metal) e quatro estilos de bloco\n• Limite de tempo opcional\n• 13 idiomas\n• Funciona offline, sem conta\n• Remova os anúncios com uma compra única"
+  }
+}

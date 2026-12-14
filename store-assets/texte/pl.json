@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "pl-PL"
+    ],
+    "appstore": [
+      "pl"
+    ]
+  },
+  "play": {
+    "title": "Gate Glide: kolorowe klocki",
+    "shortDescription": "Przesuń każdy klocek przez bramę w jego kolorze – 500 poziomów łamigłówek!",
+    "fullDescription": "Na planszy leżą kolorowe klocki, a na brzegu czekają bramy w tych samych kolorach. Przeciągnij palcem każdy klocek do jego bramy – wyślizgnie się, gdy tylko droga będzie wolna. Proste? Klocki blokują się nawzajem i tylko właściwa kolejność oczyści planszę.\n\nBRAMY Z PROMIENIEM ENERGII\nKażda brama to dwa słupki ze świecącym promieniem pomiędzy nimi. Gdy chwycisz klocek, bramy w jego kolorze się rozświetlają. Wystarczy krótki ruch w stronę bramy, a klocek sam wyjedzie.\n\nLÓD, KLUCZE I KŁÓDKI\n• Lodowe klocki są zamrożone: liczba mówi, ile innych klocków musi najpierw wyjść.\n• Klocek z kłódką ruszy się dopiero, gdy wyjdzie klocek z kluczem.\n• Klocki ze strzałką jeżdżą tylko poziomo albo tylko pionowo.\n\n500 POZIOMÓW W 10 ROZDZIAŁACH\nOd spokojnej laguny aż po otchłań: każdy rozdział jest trochę trudniejszy, a po drodze są chwile na oddech. Wszystkie 500 poziomów ma sprawdzone rozwiązanie. Potem gra trwa bez końca.\n\nPONADTO\n• Do trzech gwiazdek na poziom i mapa z twoimi postępami\n• Pomoce: cofnij, młotek i podpowiedź\n• Cztery motywy (Ocean, Noc, Cukierek, Metal) i cztery style klocków\n• Opcjonalny limit czasu\n• 13 języków\n• Działa offline, bez konta\n• Usuń reklamy jednym zakupem"
+  },
+  "appstore": {
+    "name": "Gate Glide: kolorowe klocki",
+    "subtitle": "Przesuń, pomyśl, wyjdź",
+    "keywords": "puzzle,łamigłówka,klocki,przesuwanie,kolory,logika,umysł,poziomy,offline,relaks,bramy,lód,klucz",
+    "promotionalText": "Kolorowe klocki, świecące bramy, 500 poziomów: znajdź właściwą kolejność i wyprowadź każdy klocek przez bramę w jego kolorze.",
+    "description": "Na planszy leżą kolorowe klocki, a na brzegu czekają bramy w tych samych kolorach. Przeciągnij palcem każdy klocek do jego bramy – wyślizgnie się, gdy tylko droga będzie wolna. Proste? Klocki blokują się nawzajem i tylko właściwa kolejność oczyści planszę.\n\nBRAMY Z PROMIENIEM ENERGII\nKażda brama to dwa słupki ze świecącym promieniem pomiędzy nimi. Gdy chwycisz klocek, bramy w jego kolorze się rozświetlają. Wystarczy krótki ruch w stronę bramy, a klocek sam wyjedzie.\n\nLÓD, KLUCZE I KŁÓDKI\n• Lodowe klocki są zamrożone: liczba mówi, ile innych klocków musi najpierw wyjść.\n• Klocek z kłódką ruszy się dopiero, gdy wyjdzie klocek z kluczem.\n• Klocki ze strzałką jeżdżą tylko poziomo albo tylko pionowo.\n\n500 POZIOMÓW W 10 ROZDZIAŁACH\nOd spokojnej laguny aż po otchłań: każdy rozdział jest trochę trudniejszy, a po drodze są chwile na oddech. Wszystkie 500 poziomów ma sprawdzone rozwiązanie. Potem gra trwa bez końca.\n\nPONADTO\n• Do trzech gwiazdek na poziom i mapa z twoimi postępami\n• Pomoce: cofnij, młotek i podpowiedź\n• Cztery motywy (Ocean, Noc, Cukierek, Metal) i cztery style klocków\n• Opcjonalny limit czasu\n• 13 języków\n• Działa offline, bez konta\n• Usuń reklamy jednym zakupem"
+  }
+}

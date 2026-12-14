@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b3f55">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gate Glide">
+<meta name="description" content="Gate Glide: Schieb jeden Block durch das Tor in seiner Farbe. 500 Level, Eisblöcke, Schlüssel und Schlösser.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<title>Gate Glide</title>
+</head>
+<body>
+<!-- Texte stehen in src/i18n/locales/*.json; data-t setzt den Text, data-ta das aria-label -->
+<section class="seite" id="start">
+  <div class="kopf">
+    <h1><img src="./src/bilder/logo.webp" alt="Gate Glide"></h1>
+    <img class="maskottchen" src="./src/bilder/maskottchen.webp" alt="">
+  </div>
+  <p class="unter" data-t="start.unter"></p>
+  <svg id="bild" viewBox="-0.6 -0.6 4.2 4.2" aria-hidden="true"></svg>
+  <button class="knopf" id="spielenBtn"></button>
+  <div class="chips">
+    <span class="chip" data-ta="start.sterne"><svg viewBox="0 0 24 24"><use href="#i-stern"/></svg><span id="sterneGesamt" class="zahl">0</span></span>
+    <button class="chip" id="karteBtn" data-ta="start.alleLevel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor"/></svg><span data-t="start.level"></span></button>
+    <button class="chip" id="stilBtn" data-ta="start.stil"></button>
+    <button class="chip" id="lookBtn" data-ta="start.look"></button>
+    <button class="chip" id="einstBtn" data-ta="einst.titel"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 5.1l1.9 1.5-2 3.4-2.3-.9a7.7 7.7 0 0 1-2 1.2l-.4 2.4h-3.9l-.4-2.4a7.7 7.7 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a7.8 7.8 0 0 1 0-2.3L1.5 9.9l2-3.4 2.3.9a7.7 7.7 0 0 1 2-1.2L8.1 3.8h3.9l.4 2.4a7.7 7.7 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a7.8 7.8 0 0 1 0 2.2z" fill="currentColor"/></svg></button>
+    <button class="chip gold" id="werbefreiBtn" hidden><span data-t="start.werbefrei"></span></button>
+  </div>
+</section>
+
+<section class="seite" id="karte" hidden>
+  <div class="leiste">
+    <button class="rund" id="karteZurueck" data-ta="allg.zurueckStart"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#f6f1ff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 id="karteTitel"></h2>
+    <span class="chip"><svg viewBox="0 0 24 24"><use href="#i-stern"/></svg><span id="karteSterne" class="zahl">0</span></span>
+  </div>
+  <div id="kapitel"></div>
+  <div id="kacheln"></div>
+  <p class="fuss" id="karteFuss"></p>
+</section>
+
+<section class="seite" id="spiel" hidden>
+  <div id="oben">
+    <button class="rund" id="menuBtn" data-ta="allg.zurueckStart"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5V20h-5v-5H9v5H4z" fill="#f6f1ff"/></svg></button>
+    <div id="titel"><b id="levelText"></b><span id="zuege"></span><div id="zeitleiste" hidden><i></i></div></div>
+    <button class="rund" id="neuBtn" data-ta="spiel.neu"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7" stroke="#f6f1ff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3.5 4.5l2 5 5-2z" fill="#f6f1ff"/></svg></button>
+  </div>
+  <div id="brett"><svg id="feld" data-ta="spiel.feld"></svg></div>
+  <div id="unten">
+    <button class="hilfe" id="zurueckBtn"><svg viewBox="0 0 28 28"><path d="M11 6L4 13l7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13h11a7 7 0 0 1 0 14h-3" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span data-t="spiel.zurueck"></span></button>
+    <button class="hilfe" id="hammerBtn"><svg viewBox="0 0 28 28"><rect x="5" y="4" width="13" height="8" rx="2" fill="#c9cfe0"/><rect x="12" y="11" width="4" height="14" rx="2" fill="#c98b4a" transform="rotate(-20 14 18)"/></svg><span data-t="spiel.hammer"></span><span class="anzahl" id="hammerZahl">0</span></button>
+    <button class="hilfe" id="tippBtn"><svg viewBox="0 0 28 28"><path d="M14 3a8 8 0 0 0-4.5 14.6V21h9v-3.4A8 8 0 0 0 14 3z" fill="#ffd75e"/><rect x="10" y="22.5" width="8" height="3" rx="1.5" fill="#c9cfe0"/></svg><span data-t="spiel.tipp"></span><span class="anzahl" id="tippZahl">0</span></button>
+  </div>
+</section>
+
+<div id="gewonnen" hidden>
+  <div class="karte" role="dialog" aria-labelledby="gewTitel">
+    <img class="maskottchen" src="./src/bilder/maskottchen.webp" alt="">
+    <h2 id="gewTitel"></h2>
+    <p id="gewText"></p>
+    <div id="sterne"></div>
+    <div id="belohnung"></div>
+    <button class="knopf" id="weiterBtn" data-t="gew.weiter"></button>
+    <button class="zweit" id="nochmalBtn" data-t="gew.nochmal"></button>
+  </div>
+</div>
+<div id="neuKarte" class="dialog" hidden>
+  <div class="karte" role="dialog" aria-labelledby="neuTitel">
+    <svg id="neuBild" aria-hidden="true"></svg>
+    <h2 id="neuTitel"></h2>
+    <p id="neuText"></p>
+    <button class="knopf" id="neuOk" style="margin-top:16px" data-t="neu.ok"></button>
+  </div>
+</div>
+<div id="zeitUm" class="dialog" hidden>
+  <div class="karte" role="dialog" aria-labelledby="zeitTitel">
+    <h2 id="zeitTitel" data-t="zeit.titel"></h2>
+    <p data-t="zeit.text"></p>
+    <button class="knopf" id="zeitNochmal" style="margin-top:16px" data-t="zeit.nochmal"></button>
+    <button class="zweit" id="zeitZumStart" data-t="zeit.start"></button>
+  </div>
+</div>
+<div id="videoKarte" class="dialog" hidden>
+  <div class="karte" role="dialog" aria-labelledby="videoTitel">
+    <h2 id="videoTitel"></h2>
+    <p id="videoText"></p>
+    <button class="knopf klein video-knopf" id="videoJa" style="margin-top:16px"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="3" fill="currentColor"/><path d="M17 10l5-3v10l-5-3z" fill="currentColor"/></svg><span data-t="video.ansehen"></span></button>
+    <button class="zweit" id="videoNein" data-t="allg.abbrechen"></button>
+  </div>
+</div>
+<div id="kaufKarte" class="dialog" hidden>
+  <div class="karte" role="dialog" aria-labelledby="kaufTitel">
+    <img class="maskottchen" src="./src/bilder/maskottchen.webp" alt="">
+    <h2 id="kaufTitel" data-t="kauf.titel"></h2>
+    <p data-t="kauf.text"></p>
+    <button class="knopf klein" id="kaufJa" style="margin-top:16px"></button>
+    <button class="zweit" id="kaufNein" data-t="allg.spaeter"></button>
+  </div>
+</div>
+<div id="einstKarte" class="dialog" hidden>
+  <div class="karte liste" role="dialog" aria-labelledby="einstTitel">
+    <h2 id="einstTitel" data-t="einst.titel"></h2>
+    <div id="einstListe"></div>
+    <div class="links">
+      <button id="werbeEinstBtn" hidden data-t="einst.werbung"></button>
+      <button id="wiederherBtn" hidden data-t="einst.wiederherstellen"></button>
+      <a href="./impressum.html" data-t="einst.impressum"></a>
+      <a href="./datenschutz.html" data-t="einst.datenschutz"></a>
+    </div>
+    <p class="leise" id="versionText"></p>
+    <button class="knopf klein" id="einstOk" style="margin:14px auto 0;display:block" data-t="allg.fertig"></button>
+  </div>
+</div>
+<div id="hinweis" role="status"></div>
+<canvas id="konfetti"></canvas>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-stern" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffc83d" stroke="#d99a10" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stern-aus" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.2)" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

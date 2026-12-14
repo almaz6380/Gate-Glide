@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "it-IT"
+    ],
+    "appstore": [
+      "it"
+    ]
+  },
+  "play": {
+    "title": "Gate Glide: puzzle di blocchi",
+    "shortDescription": "Fai uscire ogni blocco dalla porta del suo colore: 500 livelli da risolvere!",
+    "fullDescription": "Sul tabellone ci sono blocchi colorati e sul bordo aspettano porte degli stessi colori. Trascina ogni blocco col dito fino alla sua porta: scivola fuori appena la strada è libera. Sembra facile? I blocchi si ostacolano a vicenda e solo l’ordine giusto libera il tabellone.\n\nPORTE CON RAGGIO DI ENERGIA\nOgni porta è fatta di due pali con un raggio luminoso in mezzo. Quando prendi un blocco, le porte del suo colore si illuminano. Basta una piccola spinta verso la porta e il blocco esce da solo.\n\nGHIACCIO, CHIAVI E LUCCHETTI\n• I blocchi di ghiaccio sono congelati: il numero dice quanti altri blocchi devono uscire prima.\n• Un blocco con lucchetto si muove solo quando è uscito il blocco con la chiave.\n• I blocchi con la freccia si muovono solo in orizzontale o solo in verticale.\n\n500 LIVELLI IN 10 CAPITOLI\nDalla laguna tranquilla fino all’abisso: ogni capitolo è un po’ più difficile, con pause lungo la strada. Tutti i 500 livelli sono verificati e risolvibili. Poi si continua all’infinito.\n\nINOLTRE\n• Fino a tre stelle per livello, una mappa con i tuoi progressi\n• Aiuti: annulla, martello e suggerimento\n• Quattro temi (Oceano, Notte, Caramella, Metallo) e quattro stili di blocco\n• Limite di tempo facoltativo\n• 13 lingue\n• Funziona offline, senza account\n• Rimuovi la pubblicità con un acquisto unico"
+  },
+  "appstore": {
+    "name": "Gate Glide: puzzle di blocchi",
+    "subtitle": "Scorri, pensa, esci",
+    "keywords": "puzzle,rompicapo,blocchi,scorrere,colori,logica,mente,livelli,offline,relax,porte,ghiaccio,chiave",
+    "promotionalText": "Blocchi colorati, porte luminose, 500 livelli: trova l’ordine giusto e fai scivolare ogni blocco fuori dalla porta del suo colore.",
+    "description": "Sul tabellone ci sono blocchi colorati e sul bordo aspettano porte degli stessi colori. Trascina ogni blocco col dito fino alla sua porta: scivola fuori appena la strada è libera. Sembra facile? I blocchi si ostacolano a vicenda e solo l’ordine giusto libera il tabellone.\n\nPORTE CON RAGGIO DI ENERGIA\nOgni porta è fatta di due pali con un raggio luminoso in mezzo. Quando prendi un blocco, le porte del suo colore si illuminano. Basta una piccola spinta verso la porta e il blocco esce da solo.\n\nGHIACCIO, CHIAVI E LUCCHETTI\n• I blocchi di ghiaccio sono congelati: il numero dice quanti altri blocchi devono uscire prima.\n• Un blocco con lucchetto si muove solo quando è uscito il blocco con la chiave.\n• I blocchi con la freccia si muovono solo in orizzontale o solo in verticale.\n\n500 LIVELLI IN 10 CAPITOLI\nDalla laguna tranquilla fino all’abisso: ogni capitolo è un po’ più difficile, con pause lungo la strada. Tutti i 500 livelli sono verificati e risolvibili. Poi si continua all’infinito.\n\nINOLTRE\n• Fino a tre stelle per livello, una mappa con i tuoi progressi\n• Aiuti: annulla, martello e suggerimento\n• Quattro temi (Oceano, Notte, Caramella, Metallo) e quattro stili di blocco\n• Limite di tempo facoltativo\n• 13 lingue\n• Funziona offline, senza account\n• Rimuovi la pubblicità con un acquisto unico"
+  }
+}

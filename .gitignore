@@ -1,0 +1,19 @@
+node_modules/
+dist/
+tests/screenshots/
+*.tsbuildinfo
+.DS_Store
+
+# Capacitor: native Build-Artefakte (die Projekte selbst werden getrackt)
+ios/App/Pods/
+ios/App/App/public/
+android/app/src/main/assets/public/
+android/keystore.properties
+*.jks
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+__pycache__/
+store-assets/bilder-roh/

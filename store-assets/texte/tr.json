@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "tr-TR"
+    ],
+    "appstore": [
+      "tr"
+    ]
+  },
+  "play": {
+    "title": "Gate Glide: Blok Bulmaca",
+    "shortDescription": "Her bloğu kendi rengindeki kapıdan kaydır – 500 seviyelik zekâ oyunu!",
+    "fullDescription": "Oyun alanında renkli bloklar, kenarda ise aynı renklerde kapılar var. Her bloğu parmağınla kapısına sürükle; yol açılır açılmaz dışarı kayar. Kolay mı görünüyor? Bloklar birbirinin yolunu keser ve alanı sadece doğru sıra temizler.\n\nENERJİ IŞINLI KAPILAR\nHer kapı, arasında parlayan bir ışın olan iki direkten oluşur. Bir bloğu tuttuğunda kendi rengindeki kapılar parlar. Kapıya doğru küçük bir hamle yeter, blok kendiliğinden çıkar.\n\nBUZ, ANAHTAR VE KİLİT\n• Buz bloklar donmuştur: Sayı, önce kaç bloğun çıkması gerektiğini gösterir.\n• Kilitli blok, anahtarlı blok dışarı çıkınca hareket eder.\n• Oklu bloklar yalnızca yatay ya da yalnızca dikey hareket eder.\n\n10 BÖLÜMDE 500 SEVİYE\nSakin lagünden derin uçuruma: Her bölüm biraz daha zorlaşır, arada nefes molaları vardır. 500 seviyenin hepsinin çözülebildiği doğrulandı. Sonrasında oyun sonsuza dek sürer.\n\nAYRICA\n• Seviye başına üç yıldıza kadar, ilerlemeni gösteren seviye haritası\n• Yardımcılar: geri al, çekiç ve ipucu\n• Dört tema (Okyanus, Gece, Şeker, Metal) ve dört blok stili\n• İsteğe bağlı süre sınırı\n• 13 dil\n• Çevrimdışı oynanır, hesap gerekmez\n• Reklamları tek seferlik satın alımla kaldır"
+  },
+  "appstore": {
+    "name": "Gate Glide: Blok Bulmaca",
+    "subtitle": "Kaydır, düşün, çıkar",
+    "keywords": "bulmaca,blok,kaydırma,renk,mantık,zeka,beyin,seviye,çevrimdışı,rahatlatıcı,kapı,buz,anahtar",
+    "promotionalText": "Renkli bloklar, parlayan kapılar, 500 seviye: doğru sırayı bul ve her bloğu kendi rengindeki kapıdan dışarı kaydır.",
+    "description": "Oyun alanında renkli bloklar, kenarda ise aynı renklerde kapılar var. Her bloğu parmağınla kapısına sürükle; yol açılır açılmaz dışarı kayar. Kolay mı görünüyor? Bloklar birbirinin yolunu keser ve alanı sadece doğru sıra temizler.\n\nENERJİ IŞINLI KAPILAR\nHer kapı, arasında parlayan bir ışın olan iki direkten oluşur. Bir bloğu tuttuğunda kendi rengindeki kapılar parlar. Kapıya doğru küçük bir hamle yeter, blok kendiliğinden çıkar.\n\nBUZ, ANAHTAR VE KİLİT\n• Buz bloklar donmuştur: Sayı, önce kaç bloğun çıkması gerektiğini gösterir.\n• Kilitli blok, anahtarlı blok dışarı çıkınca hareket eder.\n• Oklu bloklar yalnızca yatay ya da yalnızca dikey hareket eder.\n\n10 BÖLÜMDE 500 SEVİYE\nSakin lagünden derin uçuruma: Her bölüm biraz daha zorlaşır, arada nefes molaları vardır. 500 seviyenin hepsinin çözülebildiği doğrulandı. Sonrasında oyun sonsuza dek sürer.\n\nAYRICA\n• Seviye başına üç yıldıza kadar, ilerlemeni gösteren seviye haritası\n• Yardımcılar: geri al, çekiç ve ipucu\n• Dört tema (Okyanus, Gece, Şeker, Metal) ve dört blok stili\n• İsteğe bağlı süre sınırı\n• 13 dil\n• Çevrimdışı oynanır, hesap gerekmez\n• Reklamları tek seferlik satın alımla kaldır"
+  }
+}

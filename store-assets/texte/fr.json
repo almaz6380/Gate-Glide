@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "fr-FR"
+    ],
+    "appstore": [
+      "fr-FR"
+    ]
+  },
+  "play": {
+    "title": "Gate Glide : puzzle de blocs",
+    "shortDescription": "Fais glisser chaque bloc par la porte de sa couleur – 500 niveaux malins !",
+    "fullDescription": "Des blocs colorés sont posés sur le plateau, et des portes des mêmes couleurs attendent sur le bord. Fais glisser chaque bloc du doigt jusqu’à sa porte : il sort dès que le chemin est libre. Facile ? Les blocs se gênent les uns les autres, et seul le bon ordre vide le plateau.\n\nDES PORTES À RAYON D’ÉNERGIE\nChaque porte est faite de deux poteaux reliés par un rayon lumineux. Quand tu saisis un bloc, les portes de sa couleur s’illuminent. Un petit élan vers la porte suffit, et le bloc sort tout seul.\n\nGLACE, CLÉS ET CADENAS\n• Les blocs de glace sont gelés : le nombre indique combien d’autres blocs doivent sortir d’abord.\n• Un bloc avec cadenas ne bouge que lorsque le bloc avec la clé est sorti.\n• Les blocs avec flèche ne bougent qu’à l’horizontale ou qu’à la verticale.\n\n500 NIVEAUX EN 10 CHAPITRES\nDu lagon paisible jusqu’aux abysses : chaque chapitre est un peu plus corsé, avec des pauses en chemin. Les 500 niveaux sont vérifiés et solubles. Ensuite, le jeu continue sans fin.\n\nAUSSI\n• Jusqu’à trois étoiles par niveau, une carte avec ta progression\n• Aides : annuler, marteau et indice\n• Quatre thèmes (Océan, Nuit, Bonbon, Métal) et quatre styles de blocs\n• Limite de temps en option\n• 13 langues\n• Fonctionne hors ligne, sans compte\n• Supprime les pubs avec un achat unique"
+  },
+  "appstore": {
+    "name": "Gate Glide : puzzle de blocs",
+    "subtitle": "Glisse, réfléchis, sors",
+    "keywords": "puzzle,casse-tête,blocs,glisser,couleurs,logique,réflexion,niveaux,hors ligne,détente,portes,glace",
+    "promotionalText": "Des blocs colorés, des portes lumineuses, 500 niveaux : trouve le bon ordre et fais sortir chaque bloc par la porte de sa couleur.",
+    "description": "Des blocs colorés sont posés sur le plateau, et des portes des mêmes couleurs attendent sur le bord. Fais glisser chaque bloc du doigt jusqu’à sa porte : il sort dès que le chemin est libre. Facile ? Les blocs se gênent les uns les autres, et seul le bon ordre vide le plateau.\n\nDES PORTES À RAYON D’ÉNERGIE\nChaque porte est faite de deux poteaux reliés par un rayon lumineux. Quand tu saisis un bloc, les portes de sa couleur s’illuminent. Un petit élan vers la porte suffit, et le bloc sort tout seul.\n\nGLACE, CLÉS ET CADENAS\n• Les blocs de glace sont gelés : le nombre indique combien d’autres blocs doivent sortir d’abord.\n• Un bloc avec cadenas ne bouge que lorsque le bloc avec la clé est sorti.\n• Les blocs avec flèche ne bougent qu’à l’horizontale ou qu’à la verticale.\n\n500 NIVEAUX EN 10 CHAPITRES\nDu lagon paisible jusqu’aux abysses : chaque chapitre est un peu plus corsé, avec des pauses en chemin. Les 500 niveaux sont vérifiés et solubles. Ensuite, le jeu continue sans fin.\n\nAUSSI\n• Jusqu’à trois étoiles par niveau, une carte avec ta progression\n• Aides : annuler, marteau et indice\n• Quatre thèmes (Océan, Nuit, Bonbon, Métal) et quatre styles de blocs\n• Limite de temps en option\n• 13 langues\n• Fonctionne hors ligne, sans compte\n• Supprime les pubs avec un achat unique"
+  }
+}
