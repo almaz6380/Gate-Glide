@@ -48,15 +48,13 @@ Erledigt (14.12.2026): `almaz6380/gate-glide`, öffentlich. Gearbeitet wird auf 
 
 ### 1. Apple
 
-1. **developer.apple.com → Identifiers**: App ID `at.gallab.gateglide` (keine
-   besonderen Fähigkeiten; In-App-Käufe sind immer an).
-2. **Profiles**: Das App-Store-Profil **`gateglide AppStore`** legt der Workflow
-   selbst an (`scripts/profil-holen.py`). Von Hand nur, wenn das scheitert.
-3. **App Store Connect → Apps → +**: Neue App, iOS, Name `Gate Glide`,
+1. **App ID** `at.gallab.gateglide` und **Profil** „gateglide AppStore“ legt der Workflow selbst an
+   (`scripts/profil-holen.py`, beim `iOS Release` oder `App Store` → `profil`), sobald die Schlüssel da sind.
+2. **App Store Connect → Apps → +**: Neue App, iOS, Name `Gate Glide`,
    Hauptsprache Deutsch, Bundle-ID `at.gallab.gateglide`, SKU `gateglide`.
    ⚠ Erst hier zeigt sich, ob der Name frei ist. Wenn nicht: Bescheid geben,
    dann ändere ich ihn in `scripts/store-texte.py` (z. B. „Gate Glide: Block Puzzle“).
-4. **Preis**: kostenlos, alle Länder (macht der Workflow `App Store` → `pflicht`).
+3. **Preis**: kostenlos, alle Länder (macht der Workflow `App Store` → `pflicht`).
 
 ### 2. Google Play Console
 

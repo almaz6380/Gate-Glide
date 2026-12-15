@@ -10,7 +10,7 @@
 #   kauf            Kauf „Werbung entfernen“: Preis, Texte, Laender, Pruefungsbild
 #   einreichen      Version zur Pruefung schicken
 #   aufraeumen      festhaengende Einreichung zurueckziehen
-#   profil          pruefen, ob das Profil „gateglide AppStore“ abrufbar ist (liest nur)
+#   profil          App-ID und Profil „gateglide AppStore“ anlegen, falls sie fehlen, und abrufen
 name: App Store
 
 on:

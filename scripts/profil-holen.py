@@ -33,9 +33,16 @@ spec.loader.exec_module(asc)
 def bundle_id(tok):
     res = asc.api(tok, f'bundleIds?filter[identifier]={urllib.parse.quote(asc.BUNDLE)}&limit=5')
     treffer = [b for b in res.get('data', []) if b['attributes'].get('identifier') == asc.BUNDLE]
-    if not treffer:
-        sys.exit(f'Keine App-ID {asc.BUNDLE} — in developer.apple.com unter Identifiers anlegen.')
-    return treffer[0]['id']
+    if treffer:
+        return treffer[0]['id']
+    # Noch keine App-ID: selbst anlegen (keine besonderen Faehigkeiten; In-App-Kaeufe sind immer an).
+    print(f'  keine App-ID {asc.BUNDLE} — lege sie an')
+    neu = asc.api(tok, 'bundleIds', 'POST', {
+        'data': {'type': 'bundleIds',
+                 'attributes': {'identifier': asc.BUNDLE, 'name': 'Gate Glide', 'platform': 'IOS'}}}, fatal=False)
+    if neu.get('_fehler'):
+        sys.exit(f'App-ID nicht anlegbar: {asc.fehler_text(neu)}')
+    return neu['data']['id']
 
 
 def seriell(x):
