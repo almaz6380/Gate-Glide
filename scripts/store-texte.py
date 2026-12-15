@@ -19,6 +19,10 @@ from pathlib import Path
 
 T = {}
 
+# Name in App Store Connect, in allen Sprachen gleich: „Gate Glide“ allein war bei Apple vergeben (15.12.2026).
+# Google Play nimmt weiter den Titel je Sprache. Auf dem Handy-Bildschirm heisst die App „Gate Glide“.
+APPSTORE_NAME = 'Gate Glide Puzzle'
+
 def L(titel, kurz, untertitel, stichworte, werbung, *text):
     return dict(titel=titel, kurz=kurz, untertitel=untertitel, stichworte=stichworte, werbung=werbung, text=list(text))
 
@@ -184,7 +188,7 @@ for code, t in T.items():
     daten = {
         'storeCodes': {'play': play, 'appstore': apple},
         'play': {'title': t['titel'], 'shortDescription': t['kurz'], 'fullDescription': voll},
-        'appstore': {'name': t['titel'], 'subtitle': t['untertitel'], 'keywords': t['stichworte'],
+        'appstore': {'name': APPSTORE_NAME, 'subtitle': t['untertitel'], 'keywords': t['stichworte'],
                      'promotionalText': t['werbung'], 'description': voll},
     }
     (ziel / f'{code}.json').write_text(json.dumps(daten, ensure_ascii=False, indent=2) + '\n')

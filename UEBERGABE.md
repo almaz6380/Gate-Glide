@@ -18,7 +18,7 @@
 
 ## Offen (braucht den User, Details in `docs/store.md`)
 0. ~~GitHub-Projekt anlegen~~ erledigt: `almaz6380/gate-glide`.
-1. Apple: App ID `at.gallab.gateglide`, App in App Store Connect anlegen (Name frei?).
+1. ~~Apple~~ erledigt: App-ID selbst angelegt, App in App Store Connect als „Gate Glide Puzzle“ (15.12.).
 2. Google Play: App anlegen, Dienstkonto freischalten, Übersetzungen anlegen.
 3. AdMob: zwei Apps mit je drei Anzeigenblöcken → IDs an Claude; DSGVO-Nachricht veröffentlichen.
 4. RevenueCat: Projekt, Produkt `gateglide_no_ads`, Entitlement `no_ads` → zwei Schlüssel.

@@ -6,7 +6,7 @@ Datenschutz und Impressum sowie die Workflows zum Bauen und Hochladen. Was hier
 steht, kann nur Josef selbst tun, weil es sein Konto, seine Unterschrift oder
 seinen Schlüssel braucht. Vorlage ist Planeten-Fusion (`almaz6380/planeten`, docs/store.md), dort aus LoonPop.
 
-**App:** `at.gallab.gateglide` · Name `Gate Glide` · Version 1.0.0 (Android
+**App:** `at.gallab.gateglide` · Name im App Store `Gate Glide Puzzle` (auf dem Handy „Gate Glide“) · Version 1.0.0 (Android
 versionCode 1, iOS Build 1) · nur Hochformat · nur iPhone (kein iPad) · **mit
 Werbung und dem Kauf „Werbung entfernen“ ab der ersten Version**
 
@@ -50,15 +50,13 @@ Erledigt (14.12.2026): `almaz6380/gate-glide`, öffentlich. Gearbeitet wird auf 
 
 1. **App ID** `at.gallab.gateglide` und **Profil** „gateglide AppStore“ legt der Workflow selbst an
    (`scripts/profil-holen.py`, beim `iOS Release` oder `App Store` → `profil`), sobald die Schlüssel da sind.
-2. **App Store Connect → Apps → +**: Neue App, iOS, Name `Gate Glide`,
+2. **App Store Connect**: erledigt (15.12.2026) als **„Gate Glide Puzzle“** („Gate Glide“ allein war vergeben),
    Hauptsprache Englisch, Bundle-ID `at.gallab.gateglide`, SKU `gateglide`.
-   ⚠ Erst hier zeigt sich, ob der Name frei ist. Wenn nicht: Bescheid geben,
-   dann ändere ich ihn in `scripts/store-texte.py` (z. B. „Gate Glide: Block Puzzle“).
 3. **Preis**: kostenlos, alle Länder (macht der Workflow `App Store` → `pflicht`).
 
 ### 2. Google Play Console
 
-1. **App erstellen**: Name `Gate Glide`, Standardsprache Deutsch, **Spiel**,
+1. **App erstellen**: Name `Gate Glide Puzzle`, Standardsprache Englisch (USA), **Spiel**,
    **kostenlos**.
 2. **Nutzer und Berechtigungen** → Dienstkonto
    `play-upload@wellbooked-501311.iam.gserviceaccount.com` für Gate Glide

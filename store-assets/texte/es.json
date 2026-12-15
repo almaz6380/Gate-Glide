@@ -15,7 +15,7 @@
     "fullDescription": "En el tablero hay bloques de colores y en el borde esperan puertas de los mismos colores. Arrastra cada bloque con el dedo hasta su puerta: sale deslizándose en cuanto el camino está libre. ¿Parece fácil? Los bloques se estorban entre sí y solo el orden correcto despeja el tablero.\n\nPUERTAS CON RAYO DE ENERGÍA\nCada puerta tiene dos postes con un rayo brillante entre ellos. Al tocar un bloque, se iluminan las puertas de su color. Basta un pequeño impulso hacia la puerta y el bloque sale solo.\n\nHIELO, LLAVES Y CANDADOS\n• Los bloques de hielo están congelados: el número indica cuántos bloques deben salir antes.\n• Un bloque con candado solo se mueve cuando ha salido el bloque con la llave.\n• Los bloques con flecha solo se mueven en horizontal o en vertical.\n\n500 NIVELES EN 10 CAPÍTULOS\nDesde la laguna tranquila hasta el abismo: cada capítulo es un poco más difícil, con pausas para respirar. Los 500 niveles tienen solución comprobada. Después, el juego sigue sin fin.\n\nADEMÁS\n• Hasta tres estrellas por nivel y un mapa con tu progreso\n• Ayudas: deshacer, martillo y pista\n• Cuatro temas (Océano, Noche, Caramelo, Metal) y cuatro estilos de bloque\n• Límite de tiempo opcional\n• 13 idiomas\n• Funciona sin conexión, sin cuenta\n• Quita los anuncios con una compra única"
   },
   "appstore": {
-    "name": "Gate Glide: puzle de bloques",
+    "name": "Gate Glide Puzzle",
     "subtitle": "Desliza, piensa y sal",
     "keywords": "puzle,rompecabezas,bloques,deslizar,colores,lógica,mente,niveles,offline,relajante,puertas,hielo",
     "promotionalText": "Bloques de colores, puertas brillantes, 500 niveles: encuentra el orden correcto y haz que cada bloque salga por la puerta de su color.",
