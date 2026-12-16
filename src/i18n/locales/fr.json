@@ -83,6 +83,7 @@
   "video.fehler": "Aucune vidéo pour le moment. Réessaie plus tard.",
   "kauf.titel": "Supprimer les pubs",
   "kauf.text": "Achat unique : plus de pubs entre les niveaux. Les vidéos facultatives pour les bonus restent.",
+  "kauf.kurz": "Plus de pubs entre les niveaux",
   "kauf.knopf": "Acheter pour {{preis}}",
   "kauf.knopfOhnePreis": "Acheter",
   "kauf.danke": "Merci ! Les pubs ont disparu.",

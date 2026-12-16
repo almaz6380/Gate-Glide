@@ -83,6 +83,7 @@
   "video.fehler": "Nenhum vídeo agora. Tente mais tarde.",
   "kauf.titel": "Remover anúncios",
   "kauf.text": "Compra única: sem anúncios entre níveis. Os vídeos opcionais para extras continuam.",
+  "kauf.kurz": "Sem anúncios entre níveis",
   "kauf.knopf": "Comprar por {{preis}}",
   "kauf.knopfOhnePreis": "Comprar",
   "kauf.danke": "Obrigado! Os anúncios sumiram.",
