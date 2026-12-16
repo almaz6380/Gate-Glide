@@ -24,6 +24,10 @@ on:
         description: 'Wirklich zu Play hochladen? (aus = nur bauen und als Artefakt ablegen)'
         type: boolean
         default: false
+      entwurf:
+        description: 'Nur als Entwurf (Pflicht, solange die App nie veroeffentlicht war)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -110,13 +114,14 @@ jobs:
           PLAY_KEY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           TRACK: ${{ inputs.track }}
           NOTES: ${{ inputs.notes }}
+          ENTWURF: ${{ inputs.entwurf && '--entwurf' || '' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
           printf '%s' "$PLAY_KEY_JSON" > "$RUNNER_TEMP/play-key.json"
           PLAY_KEY="$RUNNER_TEMP/play-key.json" "$RUNNER_TEMP/venv/bin/python" scripts/play-upload.py \
             --aab android/app/build/outputs/bundle/release/app-release.aab \
-            --track "$TRACK" --complete --notes "$NOTES"
+            --track "$TRACK" --complete $ENTWURF --notes "$NOTES"
 
       - name: Schluessel aufraeumen
         if: always()
