@@ -690,7 +690,7 @@ def kauf_einrichten(tok):
                 fertig = _hochladen(tok, res, KAUF_BILD, 'inAppPurchaseAppStoreReviewScreenshots')
                 print(f'      {"FEHLER " + fehler_text(fertig) if fertig.get("_fehler") else "ok"}')
     neu = api(tok, f'{V2}/inAppPurchases/{kid}')['data']['attributes'].get('state')
-    print(f'  Zustand jetzt: {neu} (READY_TO_SUBMIT = fertig, wird mit 1.1 eingereicht)')
+    print(f'  Zustand jetzt: {neu} (READY_TO_SUBMIT = fertig, wird mit der naechsten Version eingereicht)')
 
 
 def vervollstaendigen(tok):

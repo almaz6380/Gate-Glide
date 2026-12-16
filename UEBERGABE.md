@@ -21,7 +21,8 @@
 1. ~~Apple~~ erledigt: App-ID selbst angelegt, App in App Store Connect als „Gate Glide Puzzle“ (15.12.).
 2. Google Play: App anlegen, Dienstkonto freischalten, Übersetzungen anlegen.
 3. AdMob (ohne Banner): iOS und Android eingetragen (16.12.), echte Anzeigen an; offen: DSGVO-Nachricht veröffentlichen, eigene Handys als Testgeräte.
-4. ~~RevenueCat~~ entfällt: Kauf direkt über Apple/Google; Apple-Kauf legt `App Store` → `kauf` an, Google-Kauf `Play-Eintrag` → `kauf` (nach erstem Upload).
+4. Apple (16.12.): Texte 13 Sprachen + Bilder eingetragen, Kauf `gateglide_no_ads` angelegt (2,99 €, READY_TO_SUBMIT).
+   ~~RevenueCat~~ entfällt: Kauf direkt über Apple/Google; Apple-Kauf legt `App Store` → `kauf` an, Google-Kauf `Play-Eintrag` → `kauf` (nach erstem Upload).
 5. Schlüssel ins Repo (Workflow in anigosha braucht einen neuen Eintrag, nur mit „ja“).
 6. GitHub Pages auf „GitHub Actions“ umstellen, dann Merge nach `main` (nur mit „ja“).
 
