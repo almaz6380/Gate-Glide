@@ -18,15 +18,15 @@ Die Web-Fassung entstand in `almaz6380/brainstorm`, Ordner `farbtor/`. Die App i
   Der User mag Ozean und matte Blöcke. **Abgelehnt, nicht zurückholen:** Kulleraugen auf Blöcken, Gemini-Kacheln,
   Gelee, Neon.
 - Werbung (AdMob, **kein Banner** – Wunsch des Users: Vollbild frühestens nach jedem 3. Level und 90 s Abstand,
-  freiwilliges Video = +1 Hammer bzw. +1 Tipp) und Kauf „Werbung entfernen“ (RevenueCat, `gateglide_no_ads`,
-  Entitlement `no_ads`).
+  freiwilliges Video = +1 Hammer bzw. +1 Tipp) und Kauf „Werbung entfernen“ (`gateglide_no_ads`,
+  direkt über Apple/Google mit `@capgo/native-purchases`, kein RevenueCat, kein Server; `src/lib/kauf.ts`).
 - 13 Sprachen: de, en, es, fr, it, pt, tr, pl, ru, ja, ko, zh, ar (Arabisch von rechts nach links).
 
 ## Feste Regeln
 - **Branches:** gearbeitet wird auf `claude/app`. `main` ist die öffentliche Webseite: Merge nach `main` und jeder
   Store-Schritt (Upload, Einreichen, Workflows ohne Trockenlauf) **nur nach ausdrücklichem „ja“ des Users**.
 - **Keine Geheimnisse ins Repo** (öffentlich!). Signier-Schlüssel, Passwörter, `.p8`, Keystore nur als GitHub-Secrets.
-  RevenueCat-SDK-Schlüssel und AdMob-IDs sind öffentlich und dürfen in den Code.
+  AdMob-IDs sind öffentlich und dürfen in den Code.
 - **Nie die eigenen echten Anzeigen ansehen oder antippen** (AdMob sperrt sonst das Konto).
 - **Level sind fest:** `src/spiel/levels-500.json` (erzeugt mit `npm run level:bauen`, ~6 min auf 4 Kernen). Wer
   `stufe()` oder den Erzeuger in `src/spiel/levels.js` ändert und neu baut, ändert alle Level: nur nach Rückfrage

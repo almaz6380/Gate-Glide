@@ -81,20 +81,14 @@ Erledigt (14.12.2026): `almaz6380/gate-glide`, öffentlich. Gearbeitet wird auf 
 5. ⚠ Nie die eigenen echten Anzeigen ansehen oder antippen (Sperre des Kontos).
    Zum Ausprobieren am eigenen Handy: in AdMob als **Testgerät** eintragen.
 
-### 4. RevenueCat (app.revenuecat.com)
+### 4. Kauf „Werbung entfernen“ (ohne RevenueCat)
 
-1. Projekt `Gate Glide`, Apps: App Store (`at.gallab.gateglide`) und Play
-   Store (`at.gallab.gateglide`, mit dem Dienstkonto wie bei LoonPop).
-2. Entitlement **`no_ads`**, Produkt **`gateglide_no_ads`** (beide Stores) daran.
-3. Offering `default` (aktuell), Paket **Lifetime** mit beiden Produkten.
-   ⚠ Fehlt das Android-Produkt im Offering, meldet die App `CONFIGURATION_ERROR`.
-4. Die beiden öffentlichen SDK-Schlüssel (`appl_…`, `goog_…`) als Repo-Secrets
-   `REVENUECAT_IOS_KEY` und `REVENUECAT_ANDROID_KEY` anlegen (sie dürfen auch an
-   Claude, sie landen ohnehin im App-Paket).
+Der Kauf läuft direkt über Apple und Google, ohne Vermittler-Dienst und ohne
+Schlüssel. Für dich gibt es hier nichts zu tun.
 
 **Produkt „Werbung entfernen“:**
-- Apple: legt RevenueCat an („Create new product“), Preis, Texte, Länder und
-  Prüfungsbild setzt danach der Workflow `App Store` → `kauf`. Nicht
+- Apple: der Workflow `App Store` → `kauf` legt ihn selbst an und setzt Preis,
+  Texte, Länder und Prüfungsbild. Nicht
   verbrauchbar, 2,99 €. ⚠ Der Vertrag für kostenpflichtige Apps muss aktiv sein.
 - Google: ⚠ Google legt den Kauf erst an, wenn ein Build mit Kauf-Berechtigung
   hochgeladen ist. Also zuerst `Android Release` in den internen Test, dann
@@ -167,15 +161,15 @@ Wird trotzdem abgelehnt: Antwort im Resolution Center mit genau diesen Punkten.
 ## Formulare (Version 1.0, mit Werbung und Kauf)
 
 Gate Glide hat kein Konto und keine Analyse. Spielstand, Sterne und Einstellungen
-bleiben auf dem Gerät. Daten fließen nur über AdMob (Werbung) und RevenueCat
-(Kauf).
+bleiben auf dem Gerät. Daten fließen nur über AdMob (Werbung). Den Kauf
+wickeln Apple bzw. Google direkt ab; wir bekommen keine Kaufdaten.
 
 **Apple → App-Datenschutz**
 - Tracking: **ja** (AdMob mit IDFA, nur nach ATT-Zustimmung).
 - Erfasst: Kennungen → Geräte-ID (Werbung von Drittanbietern, Tracking);
   Nutzungsdaten → Werbedaten und Produktinteraktion (Werbung von
-  Drittanbietern); Standort → Ungefährer Standort (Werbung von Drittanbietern);
-  Käufe → Kaufverlauf (App-Funktionalität, nicht verknüpft).
+  Drittanbietern); Standort → Ungefährer Standort (Werbung von Drittanbietern).
+  Käufe: **nicht** angeben (der Kauf bleibt bei Apple und auf dem Gerät).
 - ⚠ Drei Dinge müssen zusammen stimmen: diese Angabe, die ATT-Abfrage in
   `SceneDelegate.swift` und `NSUserTrackingUsageDescription` in der `Info.plist`.
 
@@ -190,8 +184,8 @@ bleiben auf dem Gerät. Daten fließen nur über AdMob (Werbung) und RevenueCat
 **Play → App-Inhalte**
 - Werbung: **ja**. Werbe-ID: **ja** (Werbung oder Marketing).
 - Datensicherheit: erhebt Daten → Geräte- oder andere IDs, App-Interaktionen,
-  ungefährer Standort (Zweck Werbung, geteilt mit Google); Kaufverlauf
-  (App-Funktionalität). Verschlüsselt übertragen: ja. Löschung anfordern: nein
+  ungefährer Standort (Zweck Werbung, geteilt mit Google). Kaufverlauf nicht
+  angeben (Kauf bleibt bei Google Play und auf dem Gerät). Verschlüsselt übertragen: ja. Löschung anfordern: nein
   (keine Konten).
 - Inhaltsbewertung (IARC): Spiel (Puzzle), Gewalt/Angst/Sex/Drogen/Glücksspiel/
   Schimpfwörter alles **nein**, Nutzer interagieren nicht, **Digitale Käufe: ja**.

@@ -1,85 +1,99 @@
-// „Werbung entfernen“ ueber RevenueCat. Uebernommen aus LoonPop src/lib/kauf.ts
-// (Vorlage dort: Anigosha src/lib/purchases.ts).
+// „Werbung entfernen“ direkt ueber Apple (StoreKit) und Google (Play Billing),
+// ohne Vermittler-Dienst. Plugin: @capgo/native-purchases.
 //
-// Gate Glide hat kein Konto. RevenueCat vergibt eine anonyme Kennung, und der Kauf
-// haengt am Store-Konto des Handys: Nach einer Neuinstallation holt
-// „Kaeufe wiederherstellen“ ihn zurueck (Apple verlangt den Knopf, 3.1.1).
+// Gate Glide hat kein Konto und keinen Server. Der Kauf haengt am Store-Konto
+// des Handys: Beim Start fragt die App den Store, ob er schon gekauft ist, und
+// nach einer Neuinstallation holt „Kaeufe wiederherstellen“ ihn zurueck (Apple
+// verlangt den Knopf, 3.1.1). Zusaetzlich merkt sich das Handy den Kauf, damit
+// die App auch ohne Netz werbefrei startet.
 //
-// Ohne Schluessel im Build (VITE_REVENUECAT_*_KEY) bleibt alles stumm: kein
-// Knopf, kein Absturz. Im Browser gibt es keinen Store, also auch keinen Kauf.
+// Im Browser gibt es keinen Store, also auch keinen Kauf-Knopf.
 
 import { Capacitor } from '@capacitor/core';
 
 import { setzeWerbefrei } from './werbung.ts';
 
-/** Name des Anspruchs in RevenueCat. */
-export const WERBEFREI = 'no_ads';
-/** Kennung des Produkts in beiden Stores (einmaliger Kauf). */
+/** Kennung des Produkts in beiden Stores (einmaliger Kauf, nicht verbrauchbar). */
 export const PRODUKT_ID = 'gateglide_no_ads';
-
-// Oeffentliche SDK-Schluessel aus RevenueCat (Projekt Gate Glide). Sie
-// stecken ohnehin in jedem App-Paket, deshalb stehen sie hier statt in einem
-// Secret. ⚠ Noch leer: Solange kein Schluessel da ist, zeigt die App keinen
-// Kauf-Knopf (docs/store.md, „Kauf“).
-const IOS_KEY = (import.meta.env.VITE_REVENUECAT_IOS_KEY as string | undefined) || '';
-const ANDROID_KEY = (import.meta.env.VITE_REVENUECAT_ANDROID_KEY as string | undefined) || '';
+const MERKER = 'gg_werbefrei';
 
 export type KaufGrund = 'abgebrochen' | 'kein_angebot' | 'fehler';
 export type KaufErgebnis = { ok: true; werbefrei: boolean } | { ok: false; grund: KaufGrund };
 
-function schluessel(): string {
-  const p = Capacitor.getPlatform();
-  return p === 'ios' ? IOS_KEY : p === 'android' ? ANDROID_KEY : '';
-}
-
 /**
  * `?kaufvorschau` zeigt die Kauf-Karte auch im Browser, mit festem Preis und
- * ohne Funktion. Nur fuer das Pruefungsbild, das Apple zum Kauf verlangt
- * (scripts/kauf-bild.mjs). Spieler sehen diese Adresse nie.
+ * ohne Funktion. Nur fuer das Pruefungsbild, das Apple zum Kauf verlangt.
+ * Spieler sehen diese Adresse nie.
  */
 const VORSCHAU = typeof location !== 'undefined' && new URLSearchParams(location.search).has('kaufvorschau');
 
 export function kaufMoeglich(): boolean {
-  return VORSCHAU || (Capacitor.isNativePlatform() && Boolean(schluessel()));
+  return VORSCHAU || Capacitor.isNativePlatform();
 }
 
-type PurchasesPlugin = typeof import('@revenuecat/purchases-capacitor')['Purchases'];
+type Plugin = typeof import('@capgo/native-purchases')['NativePurchases'];
 /**
- * ⚠ `Purchases` ist ein Capacitor-Proxy: Auch `.then` wird zum Plugin-Aufruf,
+ * ⚠ Das Plugin ist ein Capacitor-Proxy: Auch `.then` wird zum Plugin-Aufruf,
  * der nie antwortet. Aus einer async-Funktion zurueckgegeben oder `await`et,
- * haengt die Promise fuer immer. Genau das war bei Anigosha „Kauf haengt auf
- * iOS“ (Build 1–10). Deshalb nur in dieser Huelle.
+ * haengt die Promise fuer immer (so war es bei Anigosha „Kauf haengt auf iOS“).
+ * Deshalb nur in dieser Huelle weiterreichen.
  */
-type Zugang = { Purchases: PurchasesPlugin };
-let initLauf: Promise<Zugang> | null = null;
+type Zugang = { np: Plugin; INAPP: string };
+let laden: Promise<Zugang> | null = null;
 
-function bereitmachen(): Promise<Zugang> | null {
-  if (!kaufMoeglich()) return null;
-  initLauf ??= (async () => {
-    const { Purchases, LOG_LEVEL } = await import('@revenuecat/purchases-capacitor');
-    await Purchases.setLogLevel({ level: LOG_LEVEL.ERROR });
-    await Purchases.configure({ apiKey: schluessel() });
-    return { Purchases };
-  })().catch((e) => {
-    initLauf = null; // naechster Versuch darf es neu probieren
-    throw e;
-  });
-  return initLauf;
+function zugang(): Promise<Zugang> | null {
+  if (!Capacitor.isNativePlatform()) return null;
+  laden ??= import('@capgo/native-purchases')
+    .then((m) => ({ np: m.NativePurchases, INAPP: m.PURCHASE_TYPE.INAPP }))
+    .catch((e) => {
+      laden = null;
+      throw e;
+    });
+  return laden;
 }
 
-type MitAnspruch = { customerInfo?: { entitlements?: { active?: Record<string, unknown> } } };
-const hatAnspruch = (i: MitAnspruch) => Boolean(i?.customerInfo?.entitlements?.active?.[WERBEFREI]);
+function merken(frei: boolean) {
+  setzeWerbefrei(frei);
+  try {
+    if (frei) localStorage.setItem(MERKER, '1');
+    else localStorage.removeItem(MERKER);
+  } catch {
+    /* Speicher gesperrt: dann eben nur fuer diese Sitzung */
+  }
+}
+
+function gemerkt(): boolean {
+  try {
+    return localStorage.getItem(MERKER) === '1';
+  } catch {
+    return false;
+  }
+}
+
+type Kauf = { productIdentifier?: string; purchaseState?: string };
+/** Android meldet „1“ fuer bezahlt („2“ = wartet noch auf Bezahlung). iOS kennt das Feld nicht. */
+const gueltig = (k: Kauf) =>
+  k?.productIdentifier === PRODUKT_ID && (k.purchaseState === undefined || k.purchaseState === '1');
+
+async function imStore(z: Zugang): Promise<boolean> {
+  const { purchases } = await z.np.getPurchases({ productType: z.INAPP as never, onlyCurrentEntitlements: true });
+  return (purchases ?? []).some(gueltig);
+}
 
 /** Beim Start: Ist dieses Handy schon werbefrei? Wirft nie. */
 export async function werbefreiPruefen(): Promise<boolean> {
+  const vorher = gemerkt();
+  if (vorher) setzeWerbefrei(true);
   try {
-    const z = await bereitmachen();
-    if (!z) return false;
-    const frei = hatAnspruch(await z.Purchases.getCustomerInfo());
-    setzeWerbefrei(frei);
+    const z = await zugang();
+    if (!z) return vorher;
+    // Der Store hat das letzte Wort (z. B. nach einer Rueckerstattung).
+    // Offline oder bei Store-Fehler gilt der Merker.
+    const frei = await imStore(z);
+    merken(frei);
     return frei;
   } catch {
-    return false;
+    return vorher;
   }
 }
 
@@ -87,10 +101,10 @@ export async function werbefreiPruefen(): Promise<boolean> {
 export async function preisHolen(): Promise<string | null> {
   if (VORSCHAU) return '2,99 €';
   try {
-    const z = await bereitmachen();
+    const z = await zugang();
     if (!z) return null;
-    const angebote = await z.Purchases.getOfferings();
-    return angebote.current?.availablePackages?.[0]?.product?.priceString ?? null;
+    const { products } = await z.np.getProducts({ productIdentifiers: [PRODUKT_ID], productType: z.INAPP as never });
+    return products?.[0]?.priceString ?? null;
   } catch {
     return null;
   }
@@ -98,28 +112,29 @@ export async function preisHolen(): Promise<string | null> {
 
 export async function werbungEntfernen(): Promise<KaufErgebnis> {
   try {
-    const z = await bereitmachen();
+    const z = await zugang();
     if (!z) return { ok: false, grund: 'fehler' };
-    const angebote = await z.Purchases.getOfferings();
-    const paket = angebote.current?.availablePackages?.[0];
-    if (!paket) return { ok: false, grund: 'kein_angebot' };
-    const frei = hatAnspruch(await z.Purchases.purchasePackage({ aPackage: paket }));
-    setzeWerbefrei(frei);
+    const { products } = await z.np.getProducts({ productIdentifiers: [PRODUKT_ID], productType: z.INAPP as never });
+    if (!products?.length) return { ok: false, grund: 'kein_angebot' };
+    const k = await z.np.purchaseProduct({ productIdentifier: PRODUKT_ID, productType: z.INAPP as never, quantity: 1 });
+    const frei = gueltig(k as Kauf);
+    if (frei) merken(true);
     return { ok: true, werbefrei: frei };
   } catch (e) {
-    const f = e as { userCancelled?: boolean; code?: string };
-    // StoreKit meldet manche echten Fehler ebenfalls als Code 1 (Anigosha).
-    if (f?.userCancelled || f?.code === '1') return { ok: false, grund: 'abgebrochen' };
+    const f = e as { code?: string; message?: string };
+    const text = `${f?.code ?? ''} ${f?.message ?? ''}`.toLowerCase();
+    if (text.includes('cancel')) return { ok: false, grund: 'abgebrochen' };
     return { ok: false, grund: 'fehler' };
   }
 }
 
 export async function kaeufeWiederherstellen(): Promise<KaufErgebnis> {
   try {
-    const z = await bereitmachen();
+    const z = await zugang();
     if (!z) return { ok: false, grund: 'fehler' };
-    const frei = hatAnspruch(await z.Purchases.restorePurchases());
-    setzeWerbefrei(frei);
+    await z.np.restorePurchases();
+    const frei = await imStore(z);
+    merken(frei);
     return { ok: true, werbefrei: frei };
   } catch {
     return { ok: false, grund: 'fehler' };

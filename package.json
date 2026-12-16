@@ -23,7 +23,7 @@
     "@capacitor/core": "^8.5.2",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.5.2",
-    "@revenuecat/purchases-capacitor": "^13.7.0",
+    "@capgo/native-purchases": "^8.11.2",
     "@fontsource/baloo-2": "^5.2.5"
   },
   "devDependencies": {

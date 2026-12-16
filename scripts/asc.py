@@ -549,9 +549,9 @@ def setze_verfuegbarkeit(tok, aid):
 
 
 # ── Kauf „Werbung entfernen“ (Version 1.1, 04.10.2026) ──────────────────────
-# RevenueCat hat das Produkt in ASC angelegt, aber nur mit ID und Typ. Apple
-# braucht dazu Preis, Namen je Sprache, Laender und ein Pruefungsbild, sonst
-# steht es auf „Missing Metadata“ und kann nicht mit 1.1 eingereicht werden.
+# Legt den Kauf in ASC selbst an, falls er fehlt (ohne Vermittler-Dienst,
+# 16.12.2026), und ergaenzt Preis, Namen je Sprache, Laender und Pruefungsbild.
+# Sonst steht er auf „Missing Metadata“ und kann nicht eingereicht werden.
 KAUF_ID = 'gateglide_no_ads'
 KAUF_PREIS = '2.99'
 KAUF_BASIS = 'AUT'
@@ -585,7 +585,19 @@ def kauf_einrichten(tok):
     treffer = [k for k in api(tok, f'apps/{aid}/inAppPurchasesV2?limit=50').get('data', [])
                if k['attributes'].get('productId') == KAUF_ID]
     if not treffer:
-        sys.exit(f'  Kein Kauf {KAUF_ID} in ASC — erst in RevenueCat „Create new product“.')
+        print(f'  Kauf {KAUF_ID} fehlt in ASC -> anlegen (nicht verbrauchbar)')
+        if TROCKEN:
+            print('    (Trockenlauf: nichts angelegt, Rest uebersprungen)')
+            return
+        res = api(tok, f'{V2}/inAppPurchases', 'POST', {'data': {
+            'type': 'inAppPurchases',
+            'attributes': {'name': 'Werbung entfernen', 'productId': KAUF_ID,
+                           'inAppPurchaseType': 'NON_CONSUMABLE', 'reviewNote': KAUF_NOTIZ,
+                           'familySharable': False},
+            'relationships': {'app': {'data': {'type': 'apps', 'id': aid}}}}}, fatal=False)
+        if res.get('_fehler'):
+            sys.exit(f'    FEHLER beim Anlegen: {fehler_text(res)}')
+        treffer = [res['data']]
     kid = treffer[0]['id']
     a = treffer[0]['attributes']
     print(f'  Kauf {KAUF_ID}: {a.get("name")} · {a.get("inAppPurchaseType")} · {a.get("state")}')

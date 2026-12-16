@@ -5,9 +5,9 @@
 //   node scripts/werbung-bereit.mjs android|ios
 //
 // ⚠ Ein Build mit Googles Test-IDs im Store zeigt allen Spielern Testanzeigen
-// und verdient nichts. Ohne RevenueCat-Schluessel fehlt der Knopf
-// „Werbung entfernen“, obwohl die Store-Texte ihn versprechen. Beides faellt
-// erst auf, wenn die Version schon live ist, deshalb bricht der Workflow ab.
+// und verdient nichts. Das faellt erst auf, wenn die Version schon live ist,
+// deshalb bricht der Workflow ab. Der Kauf „Werbung entfernen“ laeuft direkt
+// ueber Apple/Google und braucht keinen Schluessel (16.12.2026).
 import { readFileSync } from 'node:fs';
 
 const plattform = process.argv[2];
@@ -45,16 +45,6 @@ if (nativ.includes(TEST_KONTO)) {
   fehler.push(plattform === 'android'
     ? 'AndroidManifest.xml: AdMob-App-ID ist noch Googles Test-ID'
     : 'Info.plist: GADApplicationIdentifier ist noch Googles Test-ID');
-}
-
-// Der Schluessel steht in src/lib/kauf.ts; ein Secret darf ihn ueberstimmen.
-const kauf = readFileSync('src/lib/kauf.ts', 'utf8');
-const praefix = plattform === 'android' ? 'goog_' : 'appl_';
-const variable = plattform === 'android' ? 'VITE_REVENUECAT_ANDROID_KEY' : 'VITE_REVENUECAT_IOS_KEY';
-const imCode = kauf.match(new RegExp(`${variable} as string \\| undefined\\) \\|\\| '([^']*)'`))?.[1] ?? '';
-const schluessel = process.env[variable] || imCode;
-if (!schluessel.startsWith(praefix)) {
-  fehler.push(`RevenueCat-Schluessel fuer ${plattform} fehlt oder beginnt nicht mit ${praefix} (src/lib/kauf.ts)`);
 }
 
 if (fehler.length) {

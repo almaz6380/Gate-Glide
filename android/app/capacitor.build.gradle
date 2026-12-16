@@ -13,7 +13,7 @@ dependencies {
     implementation project(':capacitor-community-in-app-review')
     implementation project(':capacitor-app')
     implementation project(':capacitor-haptics')
-    implementation project(':revenuecat-purchases-capacitor')
+    implementation project(':capgo-native-purchases')
 
 }
 
