@@ -762,6 +762,16 @@ def einreichen(tok):
                 'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': v['id']}}}}}, fatal=False)
         if res.get('_fehler'):
             sys.exit(f'  Version nicht angenommen: {fehler_text(res)}')
+    # Kauf „Werbung entfernen“ mitschicken, solange er noch nicht eingereicht ist
+    # (16.12.2026). Lehnt Apple das ab, in ASC auf der Versionsseite anhaken.
+    kauf = [k for k in api(tok, f'apps/{aid}/inAppPurchasesV2?limit=50', fatal=False).get('data', [])
+            if k['attributes'].get('productId') == KAUF_ID]
+    if kauf and kauf[0]['attributes'].get('state') == 'READY_TO_SUBMIT':
+        res = api(tok, 'inAppPurchaseSubmissions', 'POST', {'data': {
+            'type': 'inAppPurchaseSubmissions', 'relationships': {
+                'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': kauf[0]['id']}}}}}, fatal=False)
+        print(f'  Kauf {KAUF_ID}: ' + (f'NICHT mitgeschickt ({fehler_text(res)}) — in ASC auf der Versionsseite anhaken'
+                                       if res.get('_fehler') else 'mitgeschickt'))
     res = api(tok, f'reviewSubmissions/{sub["id"]}', 'PATCH', {
         'data': {'type': 'reviewSubmissions', 'id': sub['id'], 'attributes': {'submitted': True}}}, fatal=False)
     print(f'  ABSENDEN FEHLGESCHLAGEN: {fehler_text(res)}' if res.get('_fehler')
