@@ -25,12 +25,11 @@
 
         </activity>
 
-        <!-- AdMob-App-ID. ⚠ Noch Googles TEST-App-ID (07.12.2026): Sobald die App in
-             AdMob angelegt ist, hier die echte ID eintragen (docs/store.md).
+        <!-- AdMob-App-ID der Android-App „Gate Glide Puzzle“ (16.12.2026).
              Ohne Eintrag stuerzt das SDK beim Start ab. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-8860791993288062~1533713441" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

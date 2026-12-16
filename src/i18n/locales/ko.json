@@ -82,7 +82,7 @@
   "video.ansehen": "영상 보기",
   "video.fehler": "지금은 영상이 없어요. 나중에 다시 해 보세요.",
   "kauf.titel": "광고 제거",
-  "kauf.text": "한 번 구매로 배너와 레벨 사이 광고가 사라져요. 보너스용 선택 영상은 남아요.",
+  "kauf.text": "한 번 구매로 레벨 사이 광고가 사라져요. 보너스용 선택 영상은 남아요.",
   "kauf.knopf": "{{preis}}에 구매",
   "kauf.knopfOhnePreis": "구매",
   "kauf.danke": "감사합니다! 광고가 사라졌어요.",

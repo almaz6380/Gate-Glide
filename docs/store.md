@@ -69,20 +69,16 @@ Erledigt (14.12.2026): `almaz6380/gate-glide`, öffentlich. Gearbeitet wird auf 
 
 ### 3. AdMob (admob.google.com, dasselbe Konto wie LoonPop)
 
-1. Apps → App hinzufügen → **iOS** → „Ist die App in einem Store?“ Nein → Name
-   `Gate Glide` → App-ID kopieren (`ca-app-pub-…~…`).
-2. In dieser App **drei** Anzeigenblöcke: **Banner**, **Interstitial** und
-   **Belohnt** (Video für +1 Hammer bzw. +1 Tipp), je die ID kopieren (`ca-app-pub-…/…`).
-3. Dasselbe für **Android**.
-4. Die acht IDs (2 App-IDs + 6 Blöcke) an Claude schicken. Sie gehören nach
-   `LIVE` in `src/lib/werbung.ts`, in `ios/App/App/Info.plist`
-   (`GADApplicationIdentifier`) und `android/app/src/main/AndroidManifest.xml`.
-   Dann `MIT_TESTANZEIGEN = false`. Bis dahin laufen Googles Testanzeigen, und
-   `scripts/werbung-bereit.mjs` lässt keinen Upload in die Produktion bzw. zu
-   Apple durch.
-5. Datenschutz & Mitteilungen → DSGVO-Nachricht für Gate Glide (beide Apps)
+**Ohne Banner** (Wunsch des Users, 16.12.2026): nur Vollbild zwischen Leveln und das freiwillige Video.
+1. **iOS** erledigt (16.12.2026): App „Gate Glide Puzzle“ `ca-app-pub-8860791993288062~4678605743`,
+   Interstitial `…/4570794534`, Prämie `…/4566925109` (eingetragen in `src/lib/werbung.ts` und `Info.plist`).
+2. **Android** erledigt (16.12.2026): App `ca-app-pub-8860791993288062~1533713441`, Interstitial `…/3968305092`,
+   Prämie `…/9029060081` (in `src/lib/werbung.ts` und `AndroidManifest.xml`). `MIT_TESTANZEIGEN = false`.
+3. ⚠ Zum Ausprobieren das eigene Handy in AdMob als **Testgerät** eintragen (Einstellungen → Testgeräte),
+   sonst kommen echte Anzeigen.
+4. Datenschutz & Mitteilungen → DSGVO-Nachricht für Gate Glide (beide Apps)
    anlegen und **veröffentlichen**. ⚠ Ohne sie erscheint kein Einwilligungsdialog.
-6. ⚠ Nie die eigenen echten Anzeigen ansehen oder antippen (Sperre des Kontos).
+5. ⚠ Nie die eigenen echten Anzeigen ansehen oder antippen (Sperre des Kontos).
    Zum Ausprobieren am eigenen Handy: in AdMob als **Testgerät** eintragen.
 
 ### 4. RevenueCat (app.revenuecat.com)

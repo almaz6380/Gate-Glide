@@ -82,7 +82,7 @@
   "video.ansehen": "Watch video",
   "video.fehler": "No video available right now. Please try again later.",
   "kauf.titel": "Remove ads",
-  "kauf.text": "Buy once: no banners and no ads between levels. Optional videos for extras stay available.",
+  "kauf.text": "Buy once: no more ads between levels. Optional videos for extras stay available.",
   "kauf.knopf": "Buy for {{preis}}",
   "kauf.knopfOhnePreis": "Buy",
   "kauf.danke": "Thank you! The ads are gone.",

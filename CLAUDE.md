@@ -17,7 +17,7 @@ Die Web-Fassung entstand in `almaz6380/brainstorm`, Ordner `farbtor/`. Die App i
 - Vier Looks (Ozean Standard, Nacht, Bonbon, Metall), vier Block-Stile (Matt Standard, Kristall, Kiesel, Würfel).
   Der User mag Ozean und matte Blöcke. **Abgelehnt, nicht zurückholen:** Kulleraugen auf Blöcken, Gemini-Kacheln,
   Gelee, Neon.
-- Werbung (AdMob: Banner nur auf Start und Karte, Vollbild frühestens nach jedem 3. Level und 90 s Abstand,
+- Werbung (AdMob, **kein Banner** – Wunsch des Users: Vollbild frühestens nach jedem 3. Level und 90 s Abstand,
   freiwilliges Video = +1 Hammer bzw. +1 Tipp) und Kauf „Werbung entfernen“ (RevenueCat, `gateglide_no_ads`,
   Entitlement `no_ads`).
 - 13 Sprachen: de, en, es, fr, it, pt, tr, pl, ru, ja, ko, zh, ar (Arabisch von rechts nach links).

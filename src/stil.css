@@ -143,9 +143,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.kachel.jetzt{animation:none}.blk.nein .koerper,.blk.frei .koerper,.strahl,.maskottchen,#start h1 img,.knopf::after,.pfeil{animation:none}.blk,.blk.raus{transition-duration:.01s}.blk.neu,.karte,#sterne .an,.tor-glut,.hammerModus .blk .koerper,.blk.tipp .koerper{animation:none}}
 
 /* ---------- Nur in der App ---------- */
-/* Platz für den Werbebanner unten (nur Start und Level-Karte, nie im Spiel) */
-#start,#karte{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--banner,0px))}
-#hinweis{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 8px + var(--bannerJetzt,0px))}
+#start,#karte{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#hinweis{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 8px)}
 .knopf.klein{min-height:52px;min-width:0;font-size:20px;padding:0 22px}
 .chip.gold{background:linear-gradient(#ffe07a,#ffb81f);color:#3a2600;box-shadow:0 2px 0 #c98a00}
 /* Einstellungen und kleine Karten */

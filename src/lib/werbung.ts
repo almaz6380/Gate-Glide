@@ -1,17 +1,15 @@
 // Werbung ueber AdMob. Uebernommen aus LoonPop src/lib/werbung.ts (dort seit 1.1
 // im Store, Vorlage war Anigosha).
 //
-// Drei Formate, alle nie im laufenden Spiel:
-//   • Banner unten im MENUE. Im Spielfeld laege er unter dem zielenden Finger.
+// Zwei Formate, beide nie im laufenden Spiel. KEIN Banner (Wunsch des Users, 16.12.2026):
 //   • Vollbild-Anzeige nach jeder dritten Partie, beim Tippen auf
 //     „Nochmal“/„Menue“ (Regel in werbetakt.ts).
 //   • Freiwilliges Video „+1 Hammer oder Tipp“, wenn Hammer oder Tipp leer sind.
 //     Bleibt auch nach dem Kauf „Werbung entfernen“, weil es nur auf Wunsch laeuft.
 //
-// ⚠ MIT_TESTANZEIGEN steht auf true, bis die AdMob-Bloecke fuer Gate Glide
-// angelegt und unten in LIVE eingetragen sind (docs/store.md, „Werbung“).
-// scripts/werbung-bereit.mjs laesst bis dahin keinen Upload zu Apple und keine
-// Play-Produktion zu. Die eigenen Live-Anzeigen niemals ansehen oder anklicken:
+// Echte Bloecke seit 16.12.2026 (MIT_TESTANZEIGEN = false). Zum Ausprobieren das
+// eigene Handy in AdMob als TESTGERAET eintragen, dann kommen dort nur Testanzeigen.
+// Die eigenen Live-Anzeigen niemals ansehen oder anklicken:
 // Google wertet das als Betrug und sperrt im Zweifel das ganze Konto
 // (pub-8860791993288062), an dem auch Anigosha, LoonPop, MyPeak und WELLbooked haengen.
 //
@@ -26,17 +24,15 @@ import { Capacitor } from '@capacitor/core';
 
 import { partieZuEnde, neuerTakt, videoGesehen, weiter, type Takt } from './werbetakt.ts';
 
-export const MIT_TESTANZEIGEN = true;
+export const MIT_TESTANZEIGEN = false;
 
 // Offizielle Test-Anzeigenbloecke von Google (oeffentlich dokumentiert).
 const TEST = {
   ios: {
-    banner: 'ca-app-pub-3940256099942544/2934735716',
     vollbild: 'ca-app-pub-3940256099942544/4411468910',
     rewarded: 'ca-app-pub-3940256099942544/1712485313',
   },
   android: {
-    banner: 'ca-app-pub-3940256099942544/6300978111',
     vollbild: 'ca-app-pub-3940256099942544/1033173712',
     rewarded: 'ca-app-pub-3940256099942544/5224354917',
   },
@@ -44,9 +40,11 @@ const TEST = {
 
 // Die echten Bloecke traegt Claude ein, sobald sie in AdMob angelegt sind
 // (docs/store.md). Leer = dieser Block fehlt noch.
+// AdMob-Apps „Gate Glide Puzzle“ (16.12.2026): iOS ca-app-pub-8860791993288062~4678605743,
+// Android ca-app-pub-8860791993288062~1533713441.
 export const LIVE = {
-  ios: { banner: '', vollbild: '', rewarded: '' },
-  android: { banner: '', vollbild: '', rewarded: '' },
+  ios: { vollbild: 'ca-app-pub-8860791993288062/4570794534', rewarded: 'ca-app-pub-8860791993288062/4566925109' },
+  android: { vollbild: 'ca-app-pub-8860791993288062/3968305092', rewarded: 'ca-app-pub-8860791993288062/9029060081' },
 };
 
 const nativ = Capacitor.isNativePlatform();
@@ -56,7 +54,7 @@ function bloecke() {
   return (MIT_TESTANZEIGEN ? TEST : LIVE)[p];
 }
 /** Ohne Block (leere ID) gibt es dieses Format einfach nicht. */
-const hat = (art: 'banner' | 'vollbild' | 'rewarded') => bloecke()[art] !== '';
+const hat = (art: 'vollbild' | 'rewarded') => bloecke()[art] !== '';
 
 type AdMobPlugin = typeof import('@capacitor-community/admob')['AdMob'];
 /**
@@ -71,15 +69,8 @@ let initLauf: Promise<void> | null = null;
 let datenschutzOptionen: string | null = null;
 let takt: Takt = neuerTakt();
 
-/** Soll der Banner gerade stehen? (Menue sichtbar, nicht werbefrei) */
-let bannerGewuenscht = false;
-let bannerSteht = false;
-let bannerHoehe = 0;
-const hoehenHoerer = new Set<(px: number) => void>();
-
 export function setzeWerbefrei(frei: boolean) {
   werbefrei = frei;
-  if (frei) void bannerWeg();
 }
 
 async function warteAufTrackingAntwort(AdMob: AdMobPlugin) {
@@ -100,7 +91,7 @@ export function starteWerbung(): Promise<void> {
   if (!nativ) return Promise.resolve();
   initLauf ??= (async () => {
     try {
-      const { AdMob, BannerAdPluginEvents } = await import('@capacitor-community/admob');
+      const { AdMob } = await import('@capacitor-community/admob');
       zugang = { AdMob };
       await warteAufTrackingAntwort(AdMob);
       await AdMob.initialize({ initializeForTesting: MIT_TESTANZEIGEN });
@@ -113,58 +104,12 @@ export function starteWerbung(): Promise<void> {
       } catch (e) {
         console.warn('Einwilligung fehlgeschlagen:', e);
       }
-      await AdMob.addListener(BannerAdPluginEvents.SizeChanged, (g) => {
-        bannerHoehe = g.height;
-        hoehenHoerer.forEach((f) => f(bannerHoehe));
-      });
       bereit = true;
-      if (bannerGewuenscht) await bannerHin();
     } catch (e) {
       console.warn('AdMob-Start fehlgeschlagen:', e);
     }
   })();
   return initLauf;
-}
-
-async function bannerHin() {
-  if (!bereit || !zugang || werbefrei || bannerSteht || !hat('banner')) return;
-  const { BannerAdPosition, BannerAdSize } = await import('@capacitor-community/admob');
-  try {
-    await zugang.AdMob.showBanner({
-      adId: bloecke().banner,
-      adSize: BannerAdSize.ADAPTIVE_BANNER,
-      position: BannerAdPosition.BOTTOM_CENTER,
-      margin: 0,
-    });
-    bannerSteht = true;
-  } catch (e) {
-    console.warn('Banner fehlgeschlagen:', e);
-  }
-}
-
-async function bannerWeg() {
-  if (!zugang || !bannerSteht) return;
-  bannerSteht = false;
-  bannerHoehe = 0;
-  hoehenHoerer.forEach((f) => f(0));
-  try {
-    await zugang.AdMob.removeBanner();
-  } catch {
-    /* schon weg */
-  }
-}
-
-/** Das Menue ist zu sehen (true) oder nicht mehr (false). */
-export function menueSichtbar(sichtbar: boolean) {
-  bannerGewuenscht = sichtbar;
-  void (sichtbar ? bannerHin() : bannerWeg());
-}
-
-/** Wie hoch der Banner gerade ist (px), damit das Menue nichts darunter versteckt. */
-export function aufBannerHoehe(f: (px: number) => void): () => void {
-  hoehenHoerer.add(f);
-  f(bannerHoehe);
-  return () => { hoehenHoerer.delete(f); };
 }
 
 /** Eine Partie ist zu Ende. */

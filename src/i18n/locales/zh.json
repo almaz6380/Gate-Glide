@@ -82,7 +82,7 @@
   "video.ansehen": "观看视频",
   "video.fehler": "现在没有视频，请稍后再试。",
   "kauf.titel": "移除广告",
-  "kauf.text": "一次购买：没有横幅，关卡之间也没有广告。可选的奖励视频仍然保留。",
+  "kauf.text": "一次购买：关卡之间不再有广告。可选的奖励视频仍然保留。",
   "kauf.knopf": "以 {{preis}} 购买",
   "kauf.knopfOhnePreis": "购买",
   "kauf.danke": "谢谢！广告已移除。",

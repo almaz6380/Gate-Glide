@@ -7,7 +7,7 @@
   Zeitlimit, Hammer, Tipp.
 - 13 Sprachen (Arabisch von rechts nach links), Store-Texte in 13 Sprachen, Store-Bilder für beide Stores,
   Vorstellungsgrafik, Prüfungsbild für den Kauf, App-Symbol und Startbilder.
-- Werbung, Kauf und Bewertungsbitte aus Planeten; noch mit **Googles Testanzeigen** und ohne RevenueCat-Schlüssel
+- Werbung, Kauf und Bewertungsbitte aus Planeten; echte AdMob-Blöcke (ohne Banner), noch ohne RevenueCat-Schlüssel
   (dann fehlt der Knopf „Werbefrei“).
 - Impressum und Datenschutz angepasst. Workflows für Webseite, Android, iOS, App Store Connect, Play-Eintrag.
 
@@ -20,7 +20,7 @@
 0. ~~GitHub-Projekt anlegen~~ erledigt: `almaz6380/gate-glide`.
 1. ~~Apple~~ erledigt: App-ID selbst angelegt, App in App Store Connect als „Gate Glide Puzzle“ (15.12.).
 2. Google Play: App anlegen, Dienstkonto freischalten, Übersetzungen anlegen.
-3. AdMob: zwei Apps mit je drei Anzeigenblöcken → IDs an Claude; DSGVO-Nachricht veröffentlichen.
+3. AdMob (ohne Banner): iOS und Android eingetragen (16.12.), echte Anzeigen an; offen: DSGVO-Nachricht veröffentlichen, eigene Handys als Testgeräte.
 4. RevenueCat: Projekt, Produkt `gateglide_no_ads`, Entitlement `no_ads` → zwei Schlüssel.
 5. Schlüssel ins Repo (Workflow in anigosha braucht einen neuen Eintrag, nur mit „ja“).
 6. GitHub Pages auf „GitHub Actions“ umstellen, dann Merge nach `main` (nur mit „ja“).

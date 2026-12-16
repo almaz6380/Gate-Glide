@@ -6,7 +6,7 @@ import LISTE from "./spiel/levels-500.json";
 import { t, setzeSprache, sprache, beiSprachwechsel, zahl } from "./i18n/index.ts";
 import { SPRACHEN } from "./lib/sprache.ts";
 import * as haptik from "./lib/haptik.ts";
-import { aufBannerHoehe, einwilligungAendern, einwilligungAenderbar, menueSichtbar, partieGezaehlt, starteWerbung, videoMoeglich, vielleichtVollbild, zeigeBelohnungsvideo } from "./lib/werbung.ts";
+import { einwilligungAendern, einwilligungAenderbar, partieGezaehlt, starteWerbung, videoMoeglich, vielleichtVollbild, zeigeBelohnungsvideo } from "./lib/werbung.ts";
 import { kaeufeWiederherstellen, kaufMoeglich, preisHolen, werbefreiPruefen, werbungEntfernen } from "./lib/kauf.ts";
 import { vielleichtUmBewertungBitten } from "./lib/bewertung.ts";
 import { Capacitor } from "@capacitor/core";
@@ -300,7 +300,7 @@ function hinweis(t, ms = 1800) { const h = $("hinweis"); h.textContent = t; h.cl
 function starteLevel(nr) {
   L = holeLevel(nr); st = kopie(L); verlauf = []; zuege = 0; hammerAn = false; tippI = -1;
   $("start").hidden = true; $("karte").hidden = true; $("spiel").hidden = false; $("gewonnen").hidden = true; $("zeitUm").hidden = true;
-  ansicht = "spiel"; menueSichtbar(false);
+  ansicht = "spiel";
   requestAnimationFrame(() => { zeichneBrett(true); anzeige(); });
   zeigeNeues(); zeitStart();
   if (nr === 1 && !spiel.best[1]) setTimeout(() => hinweis(t("hinweis.erster"), 3200), 500);
@@ -312,7 +312,6 @@ function zumStart() {
   $("spielenBtn").textContent = t("allg.level", { n: spiel.level });
   $("sterneGesamt").textContent = zahl(spiel.sterne);
   $("werbefreiBtn").hidden = !kaufMoeglich() || werbefrei;
-  menueSichtbar(true);
 }
 function gewonnen() {
   zeitStop();
@@ -569,7 +568,7 @@ function zeigeKarte(c = Math.floor((Math.min(spiel.level, ANZAHL + 1) - 1) / KAP
   const anzahlKap = KAPITEL_NAMEN.length + (spiel.level > ANZAHL ? 1 : 0);
   kartenKapitel = Math.max(0, Math.min(anzahlKap - 1, c));
   $("start").hidden = true; $("spiel").hidden = true; $("gewonnen").hidden = true; $("karte").hidden = false;
-  ansicht = "karte"; menueSichtbar(true);
+  ansicht = "karte";
   $("karteSterne").textContent = spiel.sterne;
   const k = $("kapitel"); k.innerHTML = "";
   for (let i = 0; i < anzahlKap; i++) {
@@ -690,9 +689,8 @@ texteSetzen();
 zeigeLook();
 zeigeStil();
 zumStart();
-// Werbung und Kauf nur in der App; der Banner steht nur auf Start und Level-Karte
-aufBannerHoehe(px => document.documentElement.style.setProperty("--banner", px + "px"));
-void starteWerbung().then(() => menueSichtbar(ansicht !== "spiel"));
+// Werbung und Kauf nur in der App (kein Banner, nur Vollbild zwischen Leveln und freiwillige Videos)
+void starteWerbung();
 void werbefreiPruefen().then(frei => { if (frei) { werbefrei = true; if (ansicht === "start") zumStart(); } });
 // Android: Zurück-Taste führt Schritt für Schritt zum Start, dort schließt sie die App
 if (Capacitor.isNativePlatform()) {

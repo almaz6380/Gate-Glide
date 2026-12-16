@@ -25,15 +25,15 @@ if (/const MIT_TESTANZEIGEN = true/.test(werbung)) {
 }
 const live = werbung.match(/const LIVE = \{[\s\S]*?\n\};/)?.[0] ?? '';
 const block = live.match(new RegExp(`${plattform}: \\{([^}]*)\\}`))?.[1] ?? '';
-for (const art of ['banner', 'vollbild']) {
+for (const art of ['vollbild']) {  // kein Banner (16.12.2026)
   const id = block.match(new RegExp(`${art}: '([^']*)'`))?.[1] ?? '';
   if (!/^ca-app-pub-\d+\/\d+$/.test(id)) fehler.push(`src/lib/werbung.ts: LIVE.${plattform}.${art} fehlt`);
 }
-// Das Video „Platz schaffen“ ist freiwillig: Ohne ID fehlt nur der Knopf.
+// Das Video „+1 Hammer/Tipp“ ist freiwillig: Ohne ID fehlt nur der Knopf.
 // Deshalb nur eine Warnung, kein Abbruch (22.11.2026).
 const rewarded = block.match(/rewarded: '([^']*)'/)?.[1] ?? '';
 if (!rewarded) {
-  console.warn(`Hinweis: LIVE.${plattform}.rewarded ist leer — der Knopf „Platz schaffen“ fehlt in diesem Build.`);
+  console.warn(`Hinweis: LIVE.${plattform}.rewarded ist leer — das Video für Extras fehlt in diesem Build.`);
 } else if (!/^ca-app-pub-\d+\/\d+$/.test(rewarded)) {
   fehler.push(`src/lib/werbung.ts: LIVE.${plattform}.rewarded hat kein gueltiges Format`);
 }

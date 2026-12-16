@@ -82,7 +82,7 @@
   "video.ansehen": "動画を見る",
   "video.fehler": "いまは動画がありません。あとでもう一度。",
   "kauf.titel": "広告を削除",
-  "kauf.text": "1回の購入でバナーとレベル間の広告がなくなります。おまけ用の任意の動画はそのまま。",
+  "kauf.text": "1回の購入でレベル間の広告がなくなります。おまけ用の任意の動画はそのまま。",
   "kauf.knopf": "{{preis}}で購入",
   "kauf.knopfOhnePreis": "購入",
   "kauf.danke": "ありがとう！広告がなくなりました。",

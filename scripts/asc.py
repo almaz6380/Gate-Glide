@@ -407,12 +407,11 @@ PRUEF_NOTIZ = ('Gate Glide is a single-player block-sliding puzzle game. No acco
                'the level map), endless generated levels after that. Some blocks only move along '
                'one axis, ice blocks thaw after other blocks have left, locked blocks open when the '
                'block with the key has left. Helpers: Undo, Hammer (removes one block) and Hint. '
-               'Ads (Google AdMob): a banner on the start screen and level map only (never during '
-               'play); an occasional full-screen ad after a solved level when you continue (at most '
+               'Ads (Google AdMob), never during play and no banners: an occasional full-screen ad after a solved level when you continue (at most '
                'every 3rd level, 90 s apart); and an optional rewarded video that gives +1 Hammer or '
                '+1 Hint when they are used up. One non-consumable in-app purchase, "Remove ads" '
                '(gateglide_no_ads): gold button "No ads" on the start screen; "Restore purchases" '
-               'is in Settings (gear button). The purchase removes banner and full-screen ads; the '
+               'is in Settings (gear button). The purchase removes the full-screen ads; the '
                'optional video stays available. The tracking prompt (ATT) appears at first launch.')
 V2 = 'https://api.appstoreconnect.apple.com/v2'
 
@@ -557,9 +556,9 @@ KAUF_ID = 'gateglide_no_ads'
 KAUF_PREIS = '2.99'
 KAUF_BASIS = 'AUT'
 KAUF_BILD = os.path.join(WURZEL, 'store-assets', 'ios', 'kauf-pruefung.png')
-KAUF_NOTIZ = ('Non-consumable "Remove ads". It is the star button "Werbefrei" / "No ads" at the bottom '
-              'of the main menu; "Restore purchases" is in Settings (gear button on the main menu). '
-              'After purchase, banner and interstitial ads no longer appear.')
+KAUF_NOTIZ = ('Non-consumable "Remove ads". It is the gold button "Werbefrei" / "No ads" on the '
+              'start screen; "Restore purchases" is in Settings (gear button on the main menu). '
+              'After purchase, interstitial ads no longer appear.')
 # Apple erlaubt beim Kauf 30 Zeichen Name und 45 Zeichen Beschreibung.
 KAUF_KURZ: dict[str, str] = {}  # Sonderfaelle; sonst „kauf.kurz“ aus den Sprachdateien
 
