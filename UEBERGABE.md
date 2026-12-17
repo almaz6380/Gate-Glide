@@ -21,7 +21,9 @@
 1. ~~Apple~~ erledigt: App-ID selbst angelegt, App in App Store Connect als „Gate Glide Puzzle“ (15.12.).
 2. Google Play: App anlegen, Dienstkonto freischalten, Übersetzungen anlegen.
 3. AdMob (ohne Banner): iOS und Android eingetragen (16.12.), echte Anzeigen an; offen: DSGVO-Nachricht veröffentlichen, eigene Handys als Testgeräte.
-4. Produktion (16.12.): iOS Build 1 hochgeladen + zugewiesen, `pflicht` gelaufen; Android versionCode 1 als
+4. EINGEREICHT (17.12.): Apple Version 1.0 + Kauf WAITING_FOR_REVIEW; Google Produktion zur Prüfung gesendet (User).
+   Erster Kauf musste in ASC über die Kauf-Seite „Zur Prüfung hinzufügen“ in den Entwurf, Version legt `einreichen` dazu.
+   Produktion (16.12.): iOS Build 1 hochgeladen + zugewiesen, `pflicht` gelaufen; Android versionCode 1 als
    Produktions-Entwurf, Play-Kauf/Texte/Bilder/Grafiken eingetragen. Offen: Pages-Klick, ASC App-Datenschutz +
    Rest-Alterseinstufung, Play-Formulare + Roll-out, dann `App Store` → `einreichen`.
    Apple (16.12.): Texte 13 Sprachen + Bilder eingetragen, Kauf `gateglide_no_ads` angelegt (2,99 €, READY_TO_SUBMIT).
