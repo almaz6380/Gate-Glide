@@ -23,7 +23,8 @@ Die Web-Fassung entstand in `almaz6380/brainstorm`, Ordner `farbtor/`. Die App i
 - 13 Sprachen: de, en, es, fr, it, pt, tr, pl, ru, ja, ko, zh, ar (Arabisch von rechts nach links).
 
 ## Feste Regeln
-- **Branches:** gearbeitet wird auf `claude/app`. `main` ist die öffentliche Webseite: Merge nach `main` und jeder
+- **Branches:** gearbeitet wird auf `claude/app` (Standard-Branch; `main` gibt es noch nicht, die Webseite baut der
+  Workflow `Webseite` per Start von Hand). Anlegen/Merge nach `main` und jeder
   Store-Schritt (Upload, Einreichen, Workflows ohne Trockenlauf) **nur nach ausdrücklichem „ja“ des Users**.
 - **Keine Geheimnisse ins Repo** (öffentlich!). Signier-Schlüssel, Passwörter, `.p8`, Keystore nur als GitHub-Secrets.
   AdMob-IDs sind öffentlich und dürfen in den Code.
@@ -63,4 +64,4 @@ Die Web-Fassung entstand in `almaz6380/brainstorm`, Ordner `farbtor/`. Die App i
   nimmt dann `/opt/pw-browsers/…`. Nicht `playwright install` aufrufen.
 
 ## Stand und offene Punkte
-Siehe `UEBERGABE.md`.
+Siehe `UEBERGABE.md` (17.12.2026: Version 1.0 bei Apple und Google eingereicht).
