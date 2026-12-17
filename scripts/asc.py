@@ -753,8 +753,11 @@ def einreichen(tok):
         if res.get('_fehler'):
             sys.exit(f'  Einreichung nicht anlegbar: {fehler_text(res)}')
         sub = res['data']
-    drin = api(tok, f'reviewSubmissions/{sub["id"]}/items', fatal=False).get('data', [])
-    if not drin:
+    drin = api(tok, f'reviewSubmissions/{sub["id"]}/items?include=appStoreVersion', fatal=False).get('data', [])
+    # Der Entwurf kann schon den Kauf enthalten (in ASC hinzugefuegt), aber noch
+    # nicht die Version (17.12.2026) — dann die Version dazulegen.
+    if not any((i.get('relationships', {}).get('appStoreVersion') or {}).get('data') for i in drin):
+        print('  Version zum Entwurf hinzufuegen')
         # Beziehung im Singular, Typ im Plural — sonst „unknown relationship“.
         res = api(tok, 'reviewSubmissionItems', 'POST', {
             'data': {'type': 'reviewSubmissionItems', 'relationships': {
