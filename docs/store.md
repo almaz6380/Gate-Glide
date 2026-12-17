@@ -26,9 +26,9 @@ Werbung und dem Kauf „Werbung entfernen“ ab der ersten Version**
 
 Öffentliche Adressen (für beide Konsolen):
 
-- Datenschutz: https://almaz6380.github.io/gate-glide/datenschutz.html
-- Support / Impressum: https://almaz6380.github.io/gate-glide/impressum.html
-- Website: https://almaz6380.github.io/gate-glide/
+- Datenschutz: https://almaz6380.github.io/Gate-Glide/datenschutz.html
+- Support / Impressum: https://almaz6380.github.io/Gate-Glide/impressum.html
+- Website: https://almaz6380.github.io/Gate-Glide/
 
 ⚠ Die Seiten sind erst erreichbar, wenn dieser Stand in `main` ist **und** unter
 Settings → Pages die Quelle auf **„GitHub Actions“** steht (Workflow `Webseite`).

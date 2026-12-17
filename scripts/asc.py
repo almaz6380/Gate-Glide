@@ -39,7 +39,7 @@ import urllib.request
 API = 'https://api.appstoreconnect.apple.com/v1'
 BUNDLE = os.environ.get('ASC_BUNDLE_ID') or 'at.gallab.gateglide'
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SEITE = 'https://almaz6380.github.io/gate-glide'
+SEITE = 'https://almaz6380.github.io/Gate-Glide'
 DATENSCHUTZ_URL = f'{SEITE}/datenschutz.html'
 SUPPORT_URL = f'{SEITE}/impressum.html'
 

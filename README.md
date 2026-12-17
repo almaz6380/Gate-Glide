@@ -7,7 +7,7 @@ Ein Schiebe-Puzzle für iPhone, Android und den Browser: Schieb jeden farbigen B
 - Hilfen: Zurück, Hammer, Tipp. Sterne für wenige Züge, zuschaltbares Zeitlimit.
 - Vier Looks, vier Block-Stile, 13 Sprachen, offline spielbar.
 
-Im Browser: https://almaz6380.github.io/gate-glide/
+Im Browser: https://almaz6380.github.io/Gate-Glide/
 
 ## Entwickeln
 

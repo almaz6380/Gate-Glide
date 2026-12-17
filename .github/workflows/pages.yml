@@ -1,5 +1,5 @@
 # Baut die Browser-Version bei jedem Stand auf `main` und veroeffentlicht sie unter
-# https://almaz6380.github.io/gate-glide/ (GitHub Pages).
+# https://almaz6380.github.io/Gate-Glide/ (GitHub Pages).
 #
 # ⚠ Einmal von Hand: Repo → Settings → Pages → Source auf „GitHub Actions“
 # stellen. Solange dort „Deploy from a branch“ steht, zeigt die Seite die alte
